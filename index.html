@@ -456,16 +456,36 @@ function fit(v, w, h, top, bot) {
   const pg = makePenguin(sc), P = {x: .3, d: .5, tx: .7, td: .4, act: 'run', k: 0, dur: 9, yaw: 0, step: 0};
   const xMax = () => stage.clientWidth < stage.clientHeight ? .88 : 1 - 280 / stage.clientWidth;
   const ACTS = ['hop', 'spin', 'wave', 'slide', 'look'];
-  function nextAct(a) { P.act = a; P.k = 0; P.dur = {run: 9, hop: 1.5, spin: 1.1, wave: 1.8, slide: 1.5, look: 1.4, yay: 1.3}[a]; if (a === 'run') { P.tx = .12 + Math.random() * (xMax() - .12); P.td = Math.random(); } if (a === 'slide') { P.tx = P.x < .5 ? Math.min(xMax(), P.x + .4) : Math.max(.12, P.x - .4); P.sx = P.x; } }
-  function placePenguin() {
+  const lead = {P, pg}; let pals = [];
+  function nextAct(a, P = lead.P) { P.act = a; P.k = 0; P.dur = {run: 9, hop: 1.5, spin: 1.1, wave: 1.8, slide: 1.5, look: 1.4, yay: 1.3}[a]; if (a === 'run') { P.tx = .12 + Math.random() * (xMax() - .12); P.td = Math.random(); } if (a === 'slide') { P.tx = P.x < .5 ? Math.min(xMax(), P.x + .4) : Math.max(.12, P.x - .4); P.sx = P.x; } }
+  /* 광장 친구들도 몇 명씩 골목에 나와요. 내 캐릭터는 늘 나오고, 나머지는 올 때마다 바뀌어요 */
+  function callPals() {
+    const layer = $('folks'), rest = Z.list.filter(f => f.id !== Z.me).map(f => [Math.random(), f]).sort((a, b) => a[0] - b[0]).map(q => q[1]);
+    pals.forEach(k => drop(k.o.root)); layer.replaceChildren();
+    pals = [mine(), ...rest].filter(Boolean).slice(0, stage.clientWidth < 700 ? 4 : 6).map((f, i, list) => {
+      const o = makeFolk(f, sc), el = document.createElement('div'), say = document.createElement('p'), tag = document.createElement('b');
+      say.hidden = true; tag.textContent = (f.b ? f.b + ' ' : '') + f.n; if (f.id === Z.me) tag.className = 'me'; el.append(say, tag); layer.append(el);
+      const k = {f, o, el, say, line: -1, until: 0, P: {x: .12 + (i + .5) / list.length * (xMax() - .12), d: Math.random(), k: 0, yaw: 0, step: Math.random() * 6}}; nextAct('run', k.P); return k;
+    });
+  }
+  function placePals() {
+    const w = stage.clientWidth;
+    for (const k of pals) {
+      placePenguin(k.P, k.o, k.el, k.o.top); const X = (tmpV.x + 1) / 2 * w; if (!k.say.hidden && t > k.until) k.say.hidden = true;
+      k.el.style.zIndex = k.say.hidden ? Math.round(k.P.d * 50) + 1 : 200;
+      if (!k.say.hidden) { const half = k.say.offsetWidth / 2 + 6; k.say.style.left = Math.max(half - X, Math.min(w - half - X, 0)) + 'px'; }
+    }
+  }
+  function talkPal(k) { const l = k.f.w; pals.forEach(q => { q.say.hidden = true; }); k.line = (k.line + 1) % (l.length || 1); k.say.textContent = l[k.line] || '안녕하세요!'; k.say.hidden = false; k.until = t + 4.5; nextAct('yay', k.P); beep(700, .08, 'triangle', .05); setTimeout(() => beep(980, .1, 'triangle', .05), 90); }
+  function placePenguin(P = lead.P, pg = lead.pg, el = $('tag'), top = 2.95) {
     const w = stage.clientWidth, h = stage.clientHeight, H = Math.max(50, Math.min(w < 700 ? 84 : 104, h * .13)); P.x = Math.min(P.x, xMax());
     tmpV.set(0, -.15, 2.3).project(cam); const y0 = (1 - tmpV.y) / 2 * h + 74 + H, y1 = h - (w < h ? $('bottom').offsetHeight + 6 : 12), y = y0 < y1 ? y0 + (y1 - y0) * P.d : y1;
     ndc.set(P.x * 2 - 1, 1 - y / h * 2); ray.setFromCamera(ndc, cam); const k = -ray.ray.origin.y / ray.ray.direction.y; if (!(k > 0)) return;
     pg.root.position.copy(ray.ray.direction).multiplyScalar(k).add(ray.ray.origin); sc.worldToLocal(pg.root.position);
     tmpV.copy(pg.root.position).applyMatrix4(cam.matrixWorldInverse); pg.root.scale.setScalar(-tmpV.z * 2 * Math.tan(cam.fov * Math.PI / 360) / h * H / 2.75);
-    pg.tag.visible = false; tmpV.set(0, 2.95 + pg.g.position.y, 0); pg.root.localToWorld(tmpV.copy(tmpV)); tmpV.project(cam); $('tag').style.transform = `translate(${Math.round((tmpV.x + 1) / 2 * w)}px,${Math.round((1 - tmpV.y) / 2 * h)}px) translate(-50%,-100%)`;
+    if (pg.tag) pg.tag.visible = false; tmpV.set(0, top + pg.g.position.y, 0); pg.root.localToWorld(tmpV.copy(tmpV)); tmpV.project(cam); el.style.transform = `translate(${Math.round((tmpV.x + 1) / 2 * w)}px,${Math.round((1 - tmpV.y) / 2 * h)}px) translate(-50%,-100%)`;
   }
-  function playPenguin(dt) {
+  function playPenguin(dt, P = lead.P, pg = lead.pg) {
     P.k += dt / P.dur; const a = P.act, k = P.k, g = pg.g; let y = 0, yaw = 0, lean = 0, roll = 0, flap = .15, spin = 0;
     if (a === 'run') { const W = stage.clientWidth, dx = (P.tx - P.x) * W, dz = (P.td - P.d) * 90, L = Math.hypot(dx, dz), v = Math.min(1, 95 * dt / (L || 1)); P.x += (P.tx - P.x) * v; P.d += (P.td - P.d) * v; P.step += dt * 11; y = Math.abs(Math.sin(P.step)) * .2; roll = Math.sin(P.step) * .13; yaw = Math.max(-1.05, Math.min(1.05, Math.atan2(dx, Math.abs(dz) + 40))); flap = .5 + Math.sin(P.step * 2) * .3; if (L < 5) P.k = 1; }
     if (a === 'hop' || a === 'yay') { const n = a === 'yay' ? 2 : 3; y = Math.abs(Math.sin(k * Math.PI * n)) * (a === 'yay' ? .85 : .5); flap = 1.1 + Math.sin(k * 40) * .5; if (a === 'yay') spin = Math.min(1, k * 1.4) * Math.PI * 2; }
@@ -473,17 +493,18 @@ function fit(v, w, h, top, bot) {
     if (a === 'wave') { roll = Math.sin(k * 14) * .06; flap = .2; }
     if (a === 'look') yaw = Math.sin(k * Math.PI * 2) * .7;
     if (a === 'slide') { const e = Math.min(1, k * 1.15); P.x = P.sx + (P.tx - P.sx) * (1 - (1 - e) ** 2); yaw = P.tx > P.sx ? 1.25 : -1.25; lean = Math.sin(Math.min(1, k * 5) * Math.PI / 2) * (k > .85 ? (1 - k) / .15 : 1) * 1.35; flap = 1.2; y = lean * .3; }
+    if (pg.flat) { if (yaw) g.scale.x = yaw < 0 ? -1 : 1; if (a === 'slide') y = 0; yaw = lean = 0; }
     P.yaw += (yaw - P.yaw) * Math.min(1, dt * 9); g.position.y = y; g.rotation.set(lean, P.yaw + spin, roll, 'YXZ');
     pg.feet.forEach((f, i) => { f.rotation.x = a === 'run' ? Math.sin(P.step + i * Math.PI) * .6 : 0; f.position.z = .12 + (a === 'run' ? Math.sin(P.step + i * Math.PI) * .14 : 0); });
     pg.wings.forEach((w, i) => { w.rotation.z = w.userData.k * (a === 'wave' && i ? 2.3 + Math.sin(k * 26) * .4 : flap); });
-    pg.tail.rotation.z = Math.sin(P.step * 1.3) * .15; pg.h.rotation.z = Math.sin(t * 2) * .04; pg.shade.scale.setScalar(1 - Math.min(.4, y * .35));
-    if (P.k >= 1) nextAct(a === 'run' ? ACTS[Math.floor(Math.random() * ACTS.length)] : 'run');
+    if (pg.tail) pg.tail.rotation.z = Math.sin(P.step * 1.3) * .15; if (pg.h) pg.h.rotation.z = Math.sin(t * 2) * .04; if (pg.shade) pg.shade.scale.setScalar(1 - Math.min(.4, y * .35));
+    if (P.k >= 1) nextAct(a === 'run' ? ACTS[Math.floor(Math.random() * ACTS.length)] : 'run', P);
   }
   const LB = [['cake', '케이크 만들기'], ['fish', '붕어빵 굽기'], ['tree', '트리 꾸미기']];
-  views.alley = {sc, cam, hint: '', get minBot() { return stage.clientWidth < stage.clientHeight ? (stage.clientHeight < 640 ? 165 : 190) : stage.clientHeight < 520 ? 135 : 160; }, setup: setMoon, spot: v => shops.find(g => g.userData.v === v)?.position.x || 0, frame: a => ({t: [0, a < 1 ? 4.2 : 3.1, 0], d: [0, .13, 1], w: 12.9, h: 8.4}),
-    update(dt) { t += dt; snow(dt); blink(t); if (!calm) sc.rotation.y = Math.sin(t * .2) * .02; if (trip) return; sc.updateMatrixWorld(); if (!calm || P.act === 'yay') playPenguin(dt); placePenguin(); },
-    cardPose() { pg.tag.visible = true; P.act = 'wave'; P.k = .3; pg.g.rotation.set(0, 0, 0); pg.g.position.y = 0; pg.root.position.set(-2.2, 0, 3); pg.root.scale.setScalar(.62); },
-    up(e, moved) { if (moved) return; if (pick(e, [pg.hit], cam)) { nextAct('yay'); [784, 1047, 1319].forEach((f, i) => setTimeout(() => beep(f, .1, 'triangle', .05), i * 90)); return; } const h = pick(e, shops, cam); let o = h && h.object; while (o && !o.userData.v) o = o.parent; if (o) { beep(660); go(o.userData.v); } },
+  views.alley = {sc, cam, hint: '', enter: callPals, settle() { sc.updateMatrixWorld(); placePenguin(); placePals(); }, get minBot() { return stage.clientWidth < stage.clientHeight ? (stage.clientHeight < 640 ? 165 : 190) : stage.clientHeight < 520 ? 135 : 160; }, setup: setMoon, spot: v => shops.find(g => g.userData.v === v)?.position.x || 0, frame: a => ({t: [0, a < 1 ? 4.2 : 3.1, 0], d: [0, .13, 1], w: 12.9, h: 8.4}),
+    update(dt) { t += dt; snow(dt); blink(t); if (!calm) sc.rotation.y = Math.sin(t * .2) * .02; if (trip) return; sc.updateMatrixWorld(); if (!calm || P.act === 'yay') playPenguin(dt); placePenguin(); for (const k of pals) if (!calm || k.P.act === 'yay') playPenguin(dt, k.P, k.o); placePals(); },
+    cardPose() { pg.tag.visible = true; P.act = 'wave'; P.k = .3; pg.g.rotation.set(0, 0, 0); pg.g.position.y = 0; pg.root.position.set(-2.2, 0, 3); pg.root.scale.setScalar(.62); pals.forEach((k, i) => { k.o.g.rotation.set(0, 0, 0); k.o.g.position.y = 0; k.o.root.position.set(-1 + i, 0, 3.2); k.o.root.scale.setScalar(.5); }); },
+    up(e, moved) { if (moved) return; const who = pick(e, [pg.hit, ...pals.map(k => k.o.hit)], cam), pal = who && pals.find(k => k.o.hit === who.object); if (pal) return talkPal(pal); if (who) { nextAct('yay'); [784, 1047, 1319].forEach((f, i) => setTimeout(() => beep(f, .1, 'triangle', .05), i * 90)); return; } const h = pick(e, shops, cam); let o = h && h.object; while (o && !o.userData.v) o = o.parent; if (o) { beep(660); go(o.userData.v); } },
     floats: () => LB.map(([v, n], i) => ({p: [shops[i].position.x, -.15, 2.3], html: `<button class="b" data-a="go" data-v="${v}">${n}</button>`})),
     left: () => '', tray: () => '<div class="r"><button class="b main" data-a="go" data-v="plaza">입주민 광장 놀러 가기</button></div>'};
 }
@@ -849,7 +870,7 @@ function drop(o) { o.parent?.remove(o); o.traverse(m => { m.geometry?.dispose();
     for (const k of folks) { k.o.root.position.set(k.x, 0, k.z); k.o.root.scale.setScalar(k.o.size); tmpV.set(k.x, (k.o.top + k.o.g.position.y) * k.o.size, k.z).project(cam); const X = (tmpV.x + 1) / 2 * w; k.el.style.transform = `translate(${Math.round(X)}px,${Math.round((1 - tmpV.y) / 2 * h)}px) translate(-50%,-100%)`; k.el.style.zIndex = k.say.hidden ? Math.round(k.z * 10) + 20 : 200; if (!k.say.hidden) { const half = k.say.offsetWidth / 2 + 6; k.say.style.left = Math.max(half - X, Math.min(w - half - X, 0)) + 'px'; } }
   }
   views.plaza = {sc, cam, get hint() { return guest ? `${guest.n}님이 꾸민 트리예요` : '캐릭터를 누르면 하고 싶은 말을 하나씩 들려줘요'; }, greet(id) { const k = folks.find(q => q.f.id === id); if (k) { k.act = 'yay'; k.k = 0; k.dur = 1.1; k.x = 0; k.z = 1.6; talk(k); k.until = t + 8; chat = 12; } }, frame: a => ({t: [0, 1.1, .9], d: [0, .62, 1], w: a < 1 ? 7 : 11, h: 6.4}), setup(a) { bx = a < 1 ? 2.8 : 5; },
-    enter() { layer.hidden = false; build(); }, build, count: () => all().length,
+    enter() { layer.hidden = false; layer.replaceChildren(); build(); }, build, count: () => all().length,
     update(dt) { t += dt; snow(dt); blink(t); if (!folks.length) return; for (const k of folks) { if (!calm || k.act === 'yay') play(k, dt); if (!k.say.hidden && t > k.until) k.say.hidden = true; } chat -= dt; if (chat < 0 && !trip) { chat = 5 + Math.random() * 4; talk(folks[Math.floor(Math.random() * folks.length)], true); } if (!trip) put2(); else for (const k of folks) { k.o.root.position.set(k.x, 0, k.z); k.o.root.scale.setScalar(k.o.size); } },
     up(e, moved) { if (moved) return; const h = pick(e, folks.map(k => k.o.hit), cam); if (!h) return; const k = folks.find(q => q.f.id === h.object.userData.f); k.act = 'yay'; k.k = 0; k.dur = 1.1; folks.forEach(q => { if (q !== k) q.say.hidden = true; }); talk(k); chat = 9; setGuest(k.f); beep(700, .08, 'triangle', .05); setTimeout(() => beep(980, .1, 'triangle', .05), 90); },
     left: () => '', tray: () => `<div class="r"><button class="b main" data-a="pzMake">${mine() ? '내 캐릭터 고치기' : '내 캐릭터 만들기'}</button>${mine() ? '<button class="b" data-a="pzSend">단톡방에 보내기</button>' : ''}<button class="b" data-a="pzOpen">친구 데려오기</button></div>`};
@@ -888,7 +909,7 @@ function plazaClick(a, v, b) {
     if (D.m !== 'draw' && !D.p) { toast('사진을 먼저 골라 주세요'); return true; }
     const f = cleanFolk({...D, n: $('pzName').value, w: $('pzWords').value.split('\n')}); if (!f) { toast('닉네임을 적어 주세요'); $('pzName').focus(); return true; }
     if (f.m === 'draw') f.p = ''; const i = Z.list.findIndex(x => x.id === f.id); if (i >= 0) Z.list[i] = f; else { if (Z.list.length >= PMAX) { toast(`광장에는 ${PMAX}명까지 있을 수 있어요. 먼저 한 명을 내보내 주세요`); return true; } Z.list.push(f); } Z.me = f.id;
-    const ok = saveZ(); $('maker').hidden = true; if (cur === 'plaza') views.plaza.build(); ding(); if (shareAfter) { shareAfter = false; openShare(); toast('캐릭터가 생겼어요! 이제 링크를 보내 보세요'); } else toast(ok ? `${f.n}, 광장에 왔어요!` : '이 브라우저에는 저장되지 않았어요');
+    const ok = saveZ(); $('maker').hidden = true; if (cur === 'plaza') views.plaza.build(); if (cur === 'alley') views.alley.enter(); ding(); if (shareAfter) { shareAfter = false; openShare(); toast('캐릭터가 생겼어요! 이제 링크를 보내 보세요'); } else toast(ok ? `${f.n}, 광장에 왔어요!` : '이 브라우저에는 저장되지 않았어요');
   } else if (a === 'pzSend') shareLink();
   else if (a === 'pzOpen') { $('pzPaste').value = ''; friendList(); $('friends').hidden = false; }
   else if (a === 'pzAll') { const t = Z.list.map(f => `[겨울 골목 캐릭터] ${f.n}\n${folkCode(f)}`).join('\n'); copyText(t, `${Z.list.length}명을 모두 복사했어요`).then(ok => { if (!ok) showCode(t); }); }
@@ -998,7 +1019,7 @@ function travel(dt) {
 }
 let block = 1;
 function setBlock(b) { if (b !== block) { block = b; flakes.forEach(p => { p.visible = b < 4; }); sizeCanvas(); } }
-function show(v) { cur = v; $('folks').hidden = v !== 'plaza'; stage.dataset.v = v; turning = false; $('toast').classList.remove('on'); const a = stage.clientWidth / stage.clientHeight; V().setup?.(a); V().enter?.(); refresh(); }
+function show(v) { cur = v; $('folks').hidden = v !== 'plaza' && v !== 'alley'; stage.dataset.v = v; turning = false; $('toast').classList.remove('on'); const a = stage.clientWidth / stage.clientHeight; V().setup?.(a); V().enter?.(); refresh(); V().settle?.(); }
 
 /* 누른 버튼과 뗀 버튼이 같을 때만 눌린 걸로 봐요. 버튼이 바뀐 직후 손을 떼도 다음 버튼이 저절로 눌리지 않아요 */
 let pressed = null;
