@@ -73,7 +73,7 @@ input[type=text]{width:100%;min-height:44px;font:500 16px "Noto Sans KR",sans-se
 .stats{flex:none;display:flex;justify-content:space-evenly;gap:6px;width:100%;max-width:820px;margin:0 auto;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
 .stats button{display:flex;align-items:center;gap:5px;white-space:nowrap;background:none;border:0;color:#dfe4f5;font-size:14px;min-height:36px;padding:0 2px;cursor:pointer}
 .stats i{width:20px;height:20px;border:2px solid #7d8abb;display:grid;place-items:center;font:900 14px/1 sans-serif;font-style:normal;color:var(--dark)}.stats .on i{background:var(--warm);border-color:var(--warm)}.stats .now{color:var(--warm)}.stats .now i{border-color:var(--warm)}
-#codeBox,#maker{z-index:9}
+#codeBox,#maker{z-index:9}#maker #pzView{position:sticky;top:-16px;z-index:2;width:100%;height:170px;flex:none;object-fit:contain;background:#5f6ca6}
 #rankBody section{border-top:1px solid var(--line);padding:8px 0}#rankBody h3{margin:0 0 4px;font-size:17px;color:var(--warm)}#rankBody ol{margin:0;padding-left:24px}#rankBody li{padding:2px 0}#rankBody li span{display:inline-block;width:calc(100% - 76px);overflow-wrap:anywhere;vertical-align:top}#rankBody li b{display:inline-block;width:76px;text-align:right}#rankBody i{font-style:normal;color:var(--muted);font-size:14px}#rankBody .me{color:var(--warm)}
 .vs{display:flex;font-size:15px;color:var(--dark)}.vs b{padding:5px 8px;background:var(--warm)}.vs b+b{flex:1;text-align:right;background:#8fc7f0}
 #giftWho{max-height:150px;overflow:auto}#letter .card{text-align:center}#letterW{font-size:19px!important;color:var(--ink)!important}
@@ -107,6 +107,8 @@ h1{white-space:nowrap;text-shadow:0 0 3px #1c2442,0 0 3px #1c2442,0 2px 0 #1c244
         <div id="pzCrop"><label for="pzZoom">크기</label><input type="range" id="pzZoom" min="1" max="4" step="0.05" value="1"><label for="pzX">왼쪽·오른쪽</label><input type="range" id="pzX" min="-1" max="1" step="0.02" value="0"><label for="pzY">위·아래</label><input type="range" id="pzY" min="-1" max="1" step="0.02" value="0"></div>
         <small>작은 도트 그림으로 바뀌어 링크에 담겨요. 링크를 받은 사람은 볼 수 있으니 본인 사진이나 직접 만든 그림만 써 주세요.</small></div>
       <div id="pzDress"><div class="t">동물</div><div class="r" id="pzAnimal"></div><div class="t">몸 색</div><div class="r" id="pzColor"></div><div class="t">머리</div><div class="r" id="pzHat"></div><div class="t">목도리</div><div class="r" id="pzScarf"></div></div>
+      <div><div class="t">손에 들기</div><div class="r" id="pzHand"></div></div>
+      <button class="b" type="button" data-a="pzMix">아무렇게나 섞기</button>
       <div><label for="pzWords">하고 싶은 말</label><textarea id="pzWords" maxlength="260" placeholder="한 줄에 하나씩 적어요&#10;메리 크리스마스!&#10;내일 같이 산책해요"></textarea><small>6줄까지, 한 줄에 40자까지예요. 캐릭터를 누를 때마다 한 줄씩 나와요.</small></div>
       <div class="acts"><button class="b" type="button" data-a="pzClose">취소</button><button class="b main" type="button" data-a="pzSave">광장에 보내기</button></div>
     </div></div>
@@ -764,7 +766,7 @@ const SITE = 'https://happypororo.github.io/episode-winter/', TK = ['ribbon', 'c
 const at3 = p => [q8(+p[0] || 0, -4, 4), q8(+p[1] || 0, -1, 8), q8(+p[2] || 0, -4, 4)], un3 = (u, i) => [d8(u[i], -4, 4), d8(u[i + 1], -1, 8), d8(u[i + 2], -4, 4)];
 /* ---------- 입주민 광장: 저마다 만든 캐릭터가 모여 놀아요 ---------- */
 const PKEY = 'episode-plaza-v1', ANIMALS = [['bear', '곰'], ['rabbit', '토끼'], ['cat', '고양이'], ['dog', '강아지'], ['penguin', '펭귄']];
-const BODY = ['#f5d04c', '#f29ab2', '#8fc7f0', '#9fd38a', '#c9a27a', '#f6f1e6', '#b79be0', '#5a5f78'], HATS = [['none', '없음'], ['santa', '산타 모자'], ['beanie', '털모자'], ['crown', '왕관'], ['bow', '리본']];
+const BODY = ['#f5d04c', '#f29ab2', '#8fc7f0', '#9fd38a', '#c9a27a', '#f6f1e6', '#b79be0', '#5a5f78'], HATS = [['none', '없음'], ['santa', '산타 모자'], ['beanie', '털모자'], ['crown', '왕관'], ['bow', '리본'], ['cone', '라바콘'], ['pot', '라면 냄비'], ['egg', '계란프라이'], ['duck', '오리']], HANDS = [['none', '빈손'], ['chicken', '치킨'], ['gun', '장난감 총'], ['gift', '선물'], ['leek', '대파'], ['plunge', '뚫어뻥'], ['mic', '마이크']];
 const SCARF = ['none', '#d8303c', '#2f7a4c', '#3f6fb0', '#f0b429', '#f6f1e6'], HOMES = ['서초', '강남'], PN = 56, PMAX = 30, LINES = 6, LONG = 40;
 const HOST = {id: 'pororo', host: true, n: NAME, b: '', w: ['메리 크리스마스!', '내 캐릭터도 만들어서 광장에 놀러 와요', '붕어빵 같이 먹을 사람?']};
 const uid = () => Array.from({length: 8}, () => 'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 31)]).join('');
@@ -772,7 +774,7 @@ const uid = () => Array.from({length: 8}, () => 'abcdefghjkmnpqrstuvwxyz23456789
 function cleanFolk(d) {
   if (!d || typeof d !== 'object') return null;
   const one = (v, list, def) => list.includes(v) ? v : def, txt = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, ' ').trim().slice(0, n) : '';
-  const o = {id: typeof d.id === 'string' && /^[a-z0-9]{4,12}$/.test(d.id) && d.id !== 'pororo' ? d.id : uid(), n: txt(d.n, 10), b: one(d.b, HOMES, ''), a: one(d.a, ANIMALS.map(x => x[0]), 'bear'), c: one(d.c, BODY, BODY[0]), h: one(d.h, HATS.map(x => x[0]), 'none'), s: one(d.s, SCARF, 'none'), m: one(d.m, ['draw', 'face', 'cut'], 'draw'), w: (Array.isArray(d.w) ? d.w : []).map(x => txt(x, LONG)).filter(Boolean).slice(0, LINES), p: typeof d.p === 'string' && d.p.length === PLEN && /^[\w-]+$/.test(d.p) ? d.p : ''};
+  const o = {id: typeof d.id === 'string' && /^[a-z0-9]{4,12}$/.test(d.id) && d.id !== 'pororo' ? d.id : uid(), n: txt(d.n, 10), b: one(d.b, HOMES, ''), a: one(d.a, ANIMALS.map(x => x[0]), 'bear'), c: one(d.c, BODY, BODY[0]), h: one(d.h, HATS.map(x => x[0]), 'none'), o: one(d.o, HANDS.map(x => x[0]), 'none'), s: one(d.s, SCARF, 'none'), m: one(d.m, ['draw', 'face', 'cut'], 'draw'), w: (Array.isArray(d.w) ? d.w : []).map(x => txt(x, LONG)).filter(Boolean).slice(0, LINES), p: typeof d.p === 'string' && d.p.length === PLEN && /^[\w-]+$/.test(d.p) ? d.p : ''};
   if (!o.p) o.m = 'draw'; if (Array.isArray(d.t) && d.t.length) { const q = packTree(d.t.filter(i => i && typeof i === 'object' && Array.isArray(i.p) && (i.t !== 'wire' || i.p.every(Array.isArray)))); o.t = unpackTree(q.u, q.wl); } return o.n ? o : null;
 }
 const PBYTES = 45 + PN * PN / 2, PLEN = Math.ceil(PBYTES * 4 / 3);
@@ -819,6 +821,17 @@ function photoTex(s, sticker) {
   const t = canvasTex(n, n, x => { for (let b = 0; b < n; b++) for (let a = 0; a < n; a++) { const v = at(a - o, b - o); if (v) x.fillStyle = `rgb(${u[v * 3 - 3]},${u[v * 3 - 2]},${u[v * 3 - 1]})`; else { let near = false; if (sticker) for (let i = -2; i <= 2 && !near; i++) for (let j = -2; j <= 2; j++) if (Math.abs(i) + Math.abs(j) < 4 && at(a - o + i, b - o + j)) { near = true; break; } if (!near) continue; x.fillStyle = '#ffffff'; } x.fillRect(a, b, 1, 1); } });
   t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t;
 }
+/* 손에 드는 물건. 손잡이가 원점이에요 */
+function makeItem(k, p, lit) {
+  const g = group(p), egg = (c, x, y, z, a, b, d) => { const o = ball(1, c, x, y, z, g); o.scale.set(a, b, d); return o; };
+  if (k === 'chicken') { const c = lit('#c8782e'); cyl(.06, .06, .36, lit('#fff6e0'), 0, 0, 0, g, 8); for (const q of [-1, 1]) ball(.085, lit('#fff6e0'), q * .06, -.2, 0, g); egg(c, 0, .42, 0, .27, .34, .25); egg(lit('#e09a48'), -.1, .52, .16, .1, .12, .08); egg(lit('#a85e20'), .12, .34, .17, .08, .09, .07); }
+  if (k === 'gun') { const c = lit('#35b36b'); box(.15, .34, .16, lit('#f29a2e'), 0, 0, 0, g).rotation.x = -.2; box(.19, .22, .72, c, 0, .24, .2, g); egg(lit('#5cc4f0'), 0, .43, .08, .14, .14, .24); const m = cyl(.07, .1, .2, lit('#ff6a2a'), 0, .25, .65, g, 10); m.rotation.x = Math.PI / 2; g.rotation.y = .75; }
+  if (k === 'gift') { const y = lit('#ffd24a'); box(.56, .5, .5, lit('#d8303c'), .1, .22, .1, g); box(.13, .52, .52, y, .1, .22, .1, g); box(.58, .52, .12, y, .1, .22, .1, g); for (const q of [-1, 1]) { const b = cone(.12, .24, y, .1 + q * .13, .55, .1, g, 5); b.rotation.z = q * Math.PI / 2; } }
+  if (k === 'leek') { cyl(.08, .09, .7, lit('#f4f6e4'), 0, .1, 0, g, 9); cyl(.09, .08, .35, lit('#9ccf62'), 0, .6, 0, g, 9); for (const q of [-1, 0, 1]) { const l = cone(.09, .75, lit(q ? '#3f9a45' : '#57b04f'), q * .16, 1.05, 0, g, 6); l.rotation.z = -q * .4; } g.rotation.x = .15; }
+  if (k === 'plunge') { cyl(.05, .05, .95, lit('#d9a860'), 0, .25, 0, g, 8); cyl(.13, .3, .28, lit('#d23a34'), 0, .82, 0, g, 14).rotation.x = Math.PI; cyl(.32, .32, .07, lit('#b02a26'), 0, .97, 0, g, 14); }
+  if (k === 'mic') { cyl(.09, .06, .46, lit('#3a3f58'), 0, .06, 0, g, 9); ball(.17, lit('#c9cfdd'), 0, .4, 0, g); cyl(.12, .12, .06, lit('#ffd24a'), 0, .27, 0, g, 10); g.rotation.x = -.25; }
+  return g;
+}
 function makeFolk(f, p) {
   if (f.host) { const q = makePenguin(p); return {root: q.root, g: q.g, hit: q.hit, wings: q.wings, feet: q.feet, top: 2.95, size: .5}; }
   const root = group(p), g = group(root), sg = new THREE.SphereGeometry(1, 14, 10), line = new THREE.MeshBasicMaterial({color: '#2b2020', side: THREE.BackSide}), dim = c => '#' + new THREE.Color(c).multiplyScalar(.3).getHexString();
@@ -826,10 +839,11 @@ function makeFolk(f, p) {
   const blob = (m, x, y, z, a, b, c, q, e) => { const o = mesh(sg, m, x, y, z, q); o.scale.set(a, b, c); if (e) mesh(sg, line, x, y, z, q).scale.set(a + e, b + e, c + e); return o; };
   const shade = mesh(new THREE.CircleGeometry(.62, 16), new THREE.MeshBasicMaterial({color: '#2c3566', transparent: true, opacity: .45, depthWrite: false}), 0, .02, 0, root); shade.rotation.x = -Math.PI / 2;
   const hit = mesh(new THREE.BoxGeometry(1.9, 2.9, 1.4), new THREE.MeshBasicMaterial({visible: false}), 0, 1.35, 0, root), end = (top, x) => { g.traverse(o => { o.castShadow = o.receiveShadow = false; }); return {root, g, hit, wings: [], feet: [], top, size: .5, ...x}; };
-  if (f.m === 'cut') { const t = photoTex(f.p, true); mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({map: t, alphaTest: .5, side: THREE.DoubleSide}), 0, 1.24, 0, g); return end(2.7, {flat: true}); }
+  if (f.m === 'cut') { const t = photoTex(f.p, true); mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({map: t, alphaTest: .5, side: THREE.DoubleSide}), 0, 1.24, 0, g); if (f.o && f.o !== 'none') makeItem(f.o, group(g, .95, .7, .25), lit); return end(2.7, {flat: true}); }
   const feet = [-1, 1].map(k => { const q = group(g, k * .28, .1, .1); blob(f.a === 'penguin' ? lit('#f2a43c') : Y, 0, 0, 0, .22, .11, .28, q, .035); return q; });
   blob(Y, 0, .7, 0, .55, .6, .48, g, .045); blob(W, 0, .66, .13, .39, .46, .4, g);
   const wings = [-1, 1].map(k => { const w = group(g, k * .46, 1, 0); w.userData.k = k; blob(Y, k * .1, -.24, 0, .13, .3, .17, w, .035); return w; });
+  if (f.o && f.o !== 'none') { const w = wings[1], q = group(w, .2, -.44, .24); makeItem(f.o, q, lit); w.userData.it = q; }
   if (f.s !== 'none') { const s = lit(f.s), r = mesh(new THREE.TorusGeometry(.43, .12, 7, 18), s, 0, 1.12, 0, g); r.rotation.x = Math.PI / 2; box(.22, .46, .07, s, .24, .88, .5, g); }
   const h = group(g, 0, 1.68, 0); blob(Y, 0, 0, 0, .67, .6, .57, h, .045);
   for (const k of [-1, 1]) {
@@ -849,7 +863,11 @@ function makeFolk(f, p) {
   if (f.h === 'beanie') { const r = lit('#3f6fb0'); blob(r, 0, hy - .02, 0, .5, .42, .47, h, .035); const a = mesh(new THREE.TorusGeometry(.47, .09, 7, 16), W, 0, hy, 0, h); a.rotation.x = Math.PI / 2; blob(W, 0, hy + .48, 0, .14, .14, .14, h); }
   if (f.h === 'crown') { const s = new THREE.Shape(); [[-.24, 0], [-.31, .34], [-.14, .2], [0, .44], [.14, .2], [.31, .34], [.24, 0]].forEach(([a, b], i) => s[i ? 'lineTo' : 'moveTo'](a, b)); mesh(new THREE.ExtrudeGeometry(s, {depth: .16, bevelEnabled: false}), lit('#ffcf3a'), 0, hy + .1, -.08, h); }
   if (f.h === 'bow') { const r = lit('#ee5f86'); for (const k of [-1, 1]) { const a = cone(.17, .32, r, .3 + k * .16, hy + .08, .2, h, 5); a.rotation.z = k * Math.PI / 2; } blob(r, .3, hy + .08, .24, .08, .08, .08, h); }
-  return end(f.a === 'rabbit' ? 3.2 : f.h === 'none' ? 2.55 : 2.95, {wings, feet, h});
+  if (f.h === 'cone') { const r = lit('#ff6b1f'), at = t => .43 - .35 * t; box(1.02, .09, 1.02, r, 0, hy + .06, 0, h); cyl(at(1), at(0), 1.1, r, 0, hy + .65, 0, h, 18); for (const [a, b] of [[.2, .4], [.6, .76]]) cyl(at(b) + .015, at(a) + .015, 1.1 * (b - a), W, 0, hy + .1 + 1.1 * (a + b) / 2, 0, h, 18); }
+  if (f.h === 'pot') { const r = lit('#e8c23a'); cyl(.6, .56, .44, r, 0, hy + .2, 0, h, 20); cyl(.64, .64, .05, lit('#c79c22'), 0, hy + .42, 0, h, 20); for (const k of [-1, 1]) box(.2, .07, .24, r, k * .7, hy + .32, 0, h); cyl(.56, .56, .03, lit('#d8542a'), 0, hy + .445, 0, h, 20); for (let i = 0; i < 7; i++) { const a = mesh(new THREE.TorusGeometry(.13 + i % 3 * .05, .035, 5, 12), lit('#ffe08a'), Math.sin(i * 2.4) * .25, hy + .48, Math.cos(i * 2.4) * .25, h); a.rotation.x = Math.PI / 2 + .3 * Math.sin(i); } }
+  if (f.h === 'egg') { blob(W, 0, hy + .12, .06, .6, .1, .54, h, .03); blob(W, .36, hy + .08, .24, .27, .08, .24, h); blob(lit('#ffb81f'), -.04, hy + .24, .12, .24, .16, .24, h); }
+  if (f.h === 'duck') { const r = lit('#ffd935'), o = lit('#f2822c'); blob(r, 0, hy + .27, -.04, .33, .24, .38, h, .03); blob(r, 0, hy + .62, .16, .22, .21, .21, h, .03); blob(o, 0, hy + .58, .4, .11, .05, .12, h); for (const k of [-1, 1]) { blob(K, k * .1, hy + .67, .34, .035, .045, .03, h); blob(r, k * .33, hy + .3, -.08, .07, .14, .22, h); } }
+  return end(f.h === 'cone' ? 3.45 : f.a === 'rabbit' ? 3.2 : f.h === 'none' ? 2.55 : f.h === 'duck' ? 3.1 : 2.95, {wings, feet, h});
 }
 function drop(o) { o.parent?.remove(o); o.traverse(m => { m.geometry?.dispose(); if (m.material) { m.material.map?.dispose(); m.material.dispose(); } }); }
 
@@ -876,7 +894,7 @@ function drop(o) { o.parent?.remove(o); o.traverse(m => { m.geometry?.dispose();
     if (a === 'run') { const dx = k.tx - k.x, dz = k.tz - k.z, L = Math.hypot(dx, dz), v = Math.min(1, 1.35 * dt / (L || 1)); k.x += dx * v; k.z += dz * v; k.step += dt * 11; y = Math.abs(Math.sin(k.step)) * .2; roll = Math.sin(k.step) * .12; yaw = o.flat ? 0 : Math.max(-1.1, Math.min(1.1, Math.atan2(dx, Math.abs(dz) + .4))); flap = .5 + Math.sin(k.step * 2) * .3; o.g.scale.x = o.flat && dx < 0 ? -1 : 1; if (L < .1) k.k = 1; }
     if (a === 'hop' || a === 'yay') { y = Math.abs(Math.sin(k.k * Math.PI * (a === 'yay' ? 2 : 3))) * (a === 'yay' ? .8 : .45); flap = 1.1 + Math.sin(k.k * 40) * .5; } if (a === 'spin') { spin = k.k * Math.PI * 2; flap = 1.3; } if (a === 'wave') roll = Math.sin(k.k * 14) * .07;
     k.yaw += (yaw - k.yaw) * Math.min(1, dt * 9); o.g.position.y = y; o.g.rotation.set(0, k.yaw + spin, roll, 'YXZ');
-    o.feet.forEach((q, i) => { q.rotation.x = a === 'run' ? Math.sin(k.step + i * Math.PI) * .6 : 0; }); o.wings.forEach((w, i) => { w.rotation.z = w.userData.k * (a === 'wave' && i ? 2.3 + Math.sin(k.k * 26) * .4 : flap); });
+    o.feet.forEach((q, i) => { q.rotation.x = a === 'run' ? Math.sin(k.step + i * Math.PI) * .6 : 0; }); o.wings.forEach((w, i) => { w.rotation.z = w.userData.k * (a === 'wave' && i ? 2.3 + Math.sin(k.k * 26) * .4 : flap); if (w.userData.it) w.userData.it.rotation.z = -w.rotation.z * .85; });
     if (k.k >= 1) next(k);
   }
   function put2() {
@@ -896,18 +914,18 @@ function drop(o) { o.parent?.remove(o); o.traverse(m => { m.geometry?.dispose();
 let D = null, photo = null, pvScene = null, pvCam, pvFolk = null;
 function preview() {
   if (!R || !D) return; const c = $('pzView'), n = 220;
-  if (!pvScene) { pvScene = new THREE.Scene(); pvScene.background = new THREE.Color('#5f6ca6'); lights(pvScene, '#dfe4ff', '#6a6684', .6, '#ffeccc', .5, [-3, 6, 6], 4); pvCam = new THREE.PerspectiveCamera(30, 1, .1, 50); pvCam.position.set(0, 1.9, 6.9); pvCam.lookAt(0, 1.45, 0); }
+  if (!pvScene) { pvScene = new THREE.Scene(); pvScene.background = new THREE.Color('#5f6ca6'); lights(pvScene, '#dfe4ff', '#6a6684', .6, '#ffeccc', .5, [-3, 6, 6], 4); pvCam = new THREE.PerspectiveCamera(30, 1, .1, 50); pvCam.position.set(0, 2.1, 8.1); pvCam.lookAt(0, 1.72, 0); }
   if (pvFolk) drop(pvFolk.root); pvFolk = makeFolk(D.m !== 'draw' && !D.p ? {...D, m: 'draw'} : D, pvScene); pvFolk.g.rotation.y = pvFolk.flat ? 0 : .25;
   R.setSize(n, n, false); R.render(pvScene, pvCam); c.getContext('2d').drawImage(cv, 0, 0); sizeCanvas();
 }
 function chips(id, items, key, sw) { put($(id), items.map(([v, n]) => sw ? `<button type="button" class="sw" data-a="pzSet" data-k="${key}" data-v="${v}" aria-label="${n}" aria-pressed="${D[key] === v}">${v === 'none' ? '×' : `<i style="background:${v}"></i>`}</button>` : `<button type="button" class="b" data-a="pzSet" data-k="${key}" data-v="${v}" aria-pressed="${D[key] === v}">${n}</button>`).join('')); }
 function drawMaker() {
-  chips('pzMode', [['draw', '직접 꾸미기'], ['face', '사진을 얼굴로'], ['cut', '그림을 통째로']], 'm'); chips('pzAnimal', ANIMALS, 'a'); chips('pzColor', BODY.map((c, i) => [c, '몸 색 ' + (i + 1)]), 'c', true); chips('pzHat', HATS, 'h'); chips('pzScarf', SCARF.map((c, i) => [c, i ? '목도리 색 ' + i : '목도리 없음']), 's', true); chips('pzHome', [['', '안 적기'], ...HOMES.map(x => [x, x])], 'b');
+  chips('pzMode', [['draw', '직접 꾸미기'], ['face', '사진을 얼굴로'], ['cut', '그림을 통째로']], 'm'); chips('pzAnimal', ANIMALS, 'a'); chips('pzColor', BODY.map((c, i) => [c, '몸 색 ' + (i + 1)]), 'c', true); chips('pzHat', HATS, 'h'); chips('pzHand', HANDS, 'o'); chips('pzScarf', SCARF.map((c, i) => [c, i ? '목도리 색 ' + i : '목도리 없음']), 's', true); chips('pzHome', [['', '안 적기'], ...HOMES.map(x => [x, x])], 'b');
   $('pzPhotoBox').hidden = D.m === 'draw'; $('pzDress').hidden = D.m === 'cut'; $('pzCrop').hidden = D.m !== 'face' || !photo;
   $('pzPhotoNote').textContent = D.m === 'cut' ? '배경이 단색인 캐릭터 그림이 가장 깔끔하게 오려져요.' : '얼굴이 동그라미에 들어오게 맞춰 주세요.'; preview();
 }
 function usePhoto() { if (!photo || D.m === 'draw') return; const p = packPhoto(photo, {m: D.m, zoom: +$('pzZoom').value, px: +$('pzX').value, py: +$('pzY').value}); if (!p) { D.p = ''; toast('배경과 구분이 안 돼요. "사진을 얼굴로"를 골라 보세요'); } else D.p = p; }
-function openMaker() { const m = mine(); photo = null; D = m ? JSON.parse(JSON.stringify(m)) : {id: uid(), n: '', b: '', a: 'bear', c: BODY[0], h: 'none', s: SCARF[1], m: 'draw', w: [], p: ''}; $('pzName').value = D.n; $('pzWords').value = D.w.join('\n'); $('pzFile').value = ''; $('maker').hidden = false; $('maker').firstElementChild.scrollTop = 0; drawMaker(); }
+function openMaker() { const m = mine(); photo = null; D = m ? JSON.parse(JSON.stringify(m)) : {id: uid(), n: '', b: '', a: 'bear', c: BODY[0], h: 'none', o: 'none', s: SCARF[1], m: 'draw', w: [], p: ''}; $('pzName').value = D.n; $('pzWords').value = D.w.join('\n'); $('pzFile').value = ''; $('maker').hidden = false; $('maker').firstElementChild.scrollTop = 0; drawMaker(); }
 $('pzFile').addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f), im = new Image();
   im.onload = () => { photo = im; for (const [i, v] of [['pzZoom', 1], ['pzX', 0], ['pzY', 0]]) $(i).value = v; usePhoto(); drawMaker(); URL.revokeObjectURL(u); };
@@ -921,6 +939,7 @@ function friendList() { const box = $('pzList'); box.replaceChildren(...Z.list.m
 function plazaClick(a, v, b) {
   if (a === 'pzMake') openMaker();
   else if (a === 'pzSet') { D[b.dataset.k] = v; if (b.dataset.k === 'm') { D.p = ''; usePhoto(); } drawMaker(); beep(500, .04); }
+  else if (a === 'pzMix') { const any = (l, now) => { const q = l.filter(x => x !== now); return q[Math.floor(Math.random() * q.length)]; }, ks = l => l.map(x => x[0]).filter(x => x !== 'none'); D.o = any(ks(HANDS), D.o); if (D.m !== 'cut') { D.a = any(ks(ANIMALS), D.a); D.c = any(BODY, D.c); D.h = any(ks(HATS), D.h); D.s = any(SCARF, D.s); } drawMaker(); beep(700, .06); }
   else if (a === 'pzClose') { shareAfter = false; for (const i of ['maker', 'friends', 'codeBox']) $(i).hidden = true; }
   else if (a === 'pzSave') {
     if (D.m !== 'draw' && !D.p) { toast('사진을 먼저 골라 주세요'); return true; }

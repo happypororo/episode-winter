@@ -58,7 +58,7 @@ export class Alley extends DurableObject {
     if (p === 'me') {
       const n = txt(d.n, 10); if (!n) return J({e: 'name'}, 400); if (!row && this.slow(ip, 'n', 25, 36e5)) return J({e: 'slow'}, 429); if (this.slow(me, 'm', 40, 6e5)) return J({e: 'slow'}, 429);
       const b = ['서초', '강남'].includes(d.b) ? d.b : '', keep = {w: (Array.isArray(d.w) ? d.w : []).map(x => txt(x, 40)).filter(Boolean).slice(0, 6), p: b64(d.p, 2200), tr: b64(d.tr, 2000), ck: b64(d.ck, 1600), tp: txt(d.tp, 12), wl: (Array.isArray(d.wl) ? d.wl : []).slice(0, 60).map(x => txt(x, 20)), x: [0, 1, 2].includes(d.x) ? d.x : 0};
-      for (const q of ['a', 'c', 'h', 's', 'm']) keep[q] = txt(d[q], 8);
+      for (const q of ['a', 'c', 'h', 'o', 's', 'm']) keep[q] = txt(d[q], 8);
       const s = JSON.stringify(keep), t = Date.now(); if (row) this.q(`UPDATE folk SET n=?, b=?, d=?, ver=? WHERE id=?`, n, b, s, t, me); else this.q(`INSERT INTO folk(id,k,n,b,d,ver,made) VALUES(?,?,?,?,?,?,?)`, me, k, n, b, s, t, t); return J({ok: 1});
     }
     if (!row) return J({e: 'who'}, 400); const t = Date.now();
