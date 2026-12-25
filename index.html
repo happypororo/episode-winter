@@ -759,6 +759,7 @@ let orn = 'ball', ballCol = BALLS[0], pendingWish = '';
     tray: () => (orn === 'ball' ? `<div class="r">${BALLS.map((c, i) => `<button class="sw" data-a="ball" data-v="${c}" aria-label="방울 색 ${i + 1}" aria-pressed="${c === ballCol}"><i style="background:${c}"></i></button>`).join('')}</div>` : '') + `<div class="r">${ORN.map(([k, n]) => `<button class="b" data-a="orn" data-v="${k}" aria-pressed="${k === orn}">${n}${k === 'fish' ? ' ' + S.bag : ''}</button>`).join('')}</div>`};
 }
 
+const HOME = '';
 const SITE = 'https://happypororo.github.io/episode-winter/', TK = ['ribbon', 'candy', 'fish', 'wish'], q8 = (v, a, b) => Math.max(0, Math.min(255, Math.round((v - a) / (b - a) * 255))), d8 = (v, a, b) => +(a + v / 255 * (b - a)).toFixed(2);
 const at3 = p => [q8(+p[0] || 0, -4, 4), q8(+p[1] || 0, -1, 8), q8(+p[2] || 0, -4, 4)], un3 = (u, i) => [d8(u[i], -4, 4), d8(u[i + 1], -1, 8), d8(u[i + 2], -4, 4)];
 /* ---------- 입주민 광장: 저마다 만든 캐릭터가 모여 놀아요 ---------- */
@@ -979,6 +980,7 @@ async function readLink(text) {
 let shareAfter = false;
 async function shareLink() {
   S.sent = true; save(); const f = mine(); if (!f) { shareAfter = true; $('share').hidden = true; openMaker(); toast('먼저 내 캐릭터를 만들어 주세요'); return; }
+  if (!ONLINE && HOME) { const msg = '에피소드 겨울 골목에 놀러 오세요!\n' + HOME; if (!await copyText(msg, '새 주소를 복사했어요. 친구들과 함께 노는 곳이에요')) showCode(msg); return; }
   const url = ONLINE ? `${location.origin}/u/${f.id}` : await makeLink(), text = `${f.n}님의 겨울 골목에 놀러 오세요!${f.w[0] ? `\n“${f.w[0]}”` : ''}`;
   if (!window.claude && navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({title: '에피소드 겨울 골목', text, url}); return; } catch (e) { if (e.name === 'AbortError') return; } }
   if (!await copyText(text + '\n' + url, '링크를 복사했어요. 단톡방에 붙여 넣어 주세요')) showCode(text + '\n' + url);
