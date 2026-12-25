@@ -71,10 +71,14 @@ input[type=text]{width:100%;min-height:44px;font:500 16px "Noto Sans KR",sans-se
 .acts{display:flex;gap:6px}.acts .b{flex:1}
 #fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
 .stats{flex:none;display:flex;justify-content:space-evenly;gap:6px;width:100%;max-width:820px;margin:0 auto;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
-.stats div{display:flex;align-items:baseline;gap:6px;white-space:nowrap}.stats b{font:900 20px/1.2 "Noto Sans KR",sans-serif;color:var(--warm);order:2}
-.stats span{font-size:14px;color:#dfe4f5}
+.stats button{display:flex;align-items:center;gap:5px;white-space:nowrap;background:none;border:0;color:#dfe4f5;font-size:14px;min-height:36px;padding:0 2px;cursor:pointer}
+.stats i{width:20px;height:20px;border:2px solid #7d8abb;display:grid;place-items:center;font:900 14px/1 sans-serif;font-style:normal;color:var(--dark)}.stats .on i{background:var(--warm);border-color:var(--warm)}.stats .now{color:var(--warm)}.stats .now i{border-color:var(--warm)}
+#codeBox,#maker{z-index:9}
+#rankBody section{border-top:1px solid var(--line);padding:8px 0}#rankBody h3{margin:0 0 4px;font-size:17px;color:var(--warm)}#rankBody ol{margin:0;padding-left:24px}#rankBody li{padding:2px 0}#rankBody li span{display:inline-block;width:calc(100% - 76px);overflow-wrap:anywhere;vertical-align:top}#rankBody li b{display:inline-block;width:76px;text-align:right}#rankBody i{font-style:normal;color:var(--muted);font-size:14px}#rankBody .me{color:var(--warm)}
+.vs{display:flex;font-size:15px;color:var(--dark)}.vs b{padding:5px 8px;background:var(--warm)}.vs b+b{flex:1;text-align:right;background:#8fc7f0}
+#giftWho{max-height:150px;overflow:auto}#letter .card{text-align:center}#letterW{font-size:19px!important;color:var(--ink)!important}
 @media (min-width:560px) and (orientation:landscape){#stage[data-v=alley] .bottom{align-items:flex-end;padding-right:14px}}
-h1{white-space:nowrap;text-shadow:0 0 3px #1c2442,0 0 3px #1c2442,0 2px 0 #1c2442,2px 0 0 #1c2442,-2px 0 0 #1c2442}@media (max-width:560px){h1{font-size:clamp(16px,4.7vw,22px);padding-top:9px}#floats>div .b{white-space:nowrap}.b{padding:6px 9px;font-size:15px}.stats div{gap:4px}.stats b{font-size:17px}.stats span{font-size:13px}#floats .b{font-size:16px}}
+h1{white-space:nowrap;text-shadow:0 0 3px #1c2442,0 0 3px #1c2442,0 2px 0 #1c2442,2px 0 0 #1c2442,-2px 0 0 #1c2442}@media (max-width:560px){h1{font-size:clamp(16px,4.7vw,22px);padding-top:9px}#floats>div .b{white-space:nowrap}.b{padding:6px 9px;font-size:15px}.stats button{gap:3px;font-size:13px}.stats i{width:17px;height:17px}#floats .b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -89,14 +93,14 @@ h1{white-space:nowrap;text-shadow:0 0 3px #1c2442,0 0 3px #1c2442,0 2px 0 #1c244
     <div class="top">
       <h1 id="title">에피소드 겨울 골목</h1>
       <div class="bar" id="left"></div>
-      <div class="bar end"><button class="b main" data-a="share">자랑하기</button><button class="b ic" id="bgm" data-a="bgm" aria-label="캐롤 끄기"><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path d="M8 3h12v14h-2v2h-5v-5h5V8h-8v11H8v2H3v-5h5z" fill="#2b2020"/><path class="x" d="M3 2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-2v-2h-2v-2h-2v-2h-2v-2H9v-2H7V8H5V6H3z" fill="#d8303c"/></svg></button><button class="b ic" id="snd" data-a="sound" aria-label="효과음 끄기"><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 9h4V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H2z" fill="#2b2020"/><path class="w" d="M15 8h2v8h-2zM19 5h2v14h-2z" fill="#2b2020"/><path class="x" d="M3 2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-2v-2h-2v-2h-2v-2h-2v-2H9v-2H7V8H5V6H3z" fill="#d8303c"/></svg></button></div>
+      <div class="bar end"><button class="b main" data-a="share">보내기</button><button class="b ic" id="bgm" data-a="bgm" aria-label="캐롤 끄기"><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path d="M8 3h12v14h-2v2h-5v-5h5V8h-8v11H8v2H3v-5h5z" fill="#2b2020"/><path class="x" d="M3 2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-2v-2h-2v-2h-2v-2h-2v-2H9v-2H7V8H5V6H3z" fill="#d8303c"/></svg></button><button class="b ic" id="snd" data-a="sound" aria-label="효과음 끄기"><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 9h4V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H2z" fill="#2b2020"/><path class="w" d="M15 8h2v8h-2zM19 5h2v14h-2z" fill="#2b2020"/><path class="x" d="M3 2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-2v-2h-2v-2h-2v-2h-2v-2H9v-2H7V8H5V6H3z" fill="#d8303c"/></svg></button></div>
     </div>
     <div id="toast" role="status"></div>
     <div class="bottom" id="bottom"><div id="hint" aria-live="polite"></div><div id="tray"></div></div>
     <div class="sheet" id="maker" hidden><div class="card form">
       <h2>내 캐릭터 만들기</h2>
       <canvas id="pzView" width="220" height="220" role="img" aria-label="내 캐릭터 미리 보기"></canvas>
-      <div><label for="pzName">닉네임</label><input type="text" id="pzName" maxlength="10" placeholder="단톡방에서 쓰는 이름"></div>
+      <div><label for="pzName">닉네임</label><input type="text" id="pzName" maxlength="10" placeholder="단톡방에서 쓰는 이름"><small>링크를 아는 사람은 볼 수 있어요. 실명이나 동·호수는 적지 마세요.</small></div>
       <div><div class="t">사는 곳</div><div class="r" id="pzHome"></div></div>
       <div><div class="t">만드는 방법</div><div class="r" id="pzMode"></div></div>
       <div id="pzPhotoBox"><label for="pzFile">사진이나 그림</label><input type="file" id="pzFile" accept="image/*"><small id="pzPhotoNote"></small>
@@ -120,6 +124,14 @@ h1{white-space:nowrap;text-shadow:0 0 3px #1c2442,0 0 3px #1c2442,0 2px 0 #1c244
       <textarea id="pzCode" readonly aria-label="단톡방에 보낼 글"></textarea>
       <button class="b" type="button" data-a="pzClose">닫기</button>
     </div></div>
+    <div class="sheet" id="rank" hidden><div class="card form"><h2>우리 골목 순위</h2>
+      <div class="r"><button class="b" type="button" data-a="rankTab" data-v="today">오늘</button><button class="b" type="button" data-a="rankTab" data-v="all">전체</button></div>
+      <div id="rankBody"></div><small>노릇노릇하게 구운 붕어빵만 세요. 전체 1등은 광장에서 황금 왕관을 써요.</small><button class="b" type="button" data-a="netClose">닫기</button></div></div>
+    <div class="sheet" id="gift" hidden><div class="card form"><h2>붕어빵 선물하기</h2><div><div class="t">누구에게 보낼까요?</div><div class="r" id="giftWho"></div></div>
+      <div><label for="giftMsg">한마디</label><input type="text" id="giftMsg" maxlength="40" placeholder="따뜻할 때 드세요!"></div>
+      <div class="acts"><button class="b" type="button" data-a="netClose">취소</button><button class="b main" type="button" data-a="giftSend">선물 보내기</button></div></div></div>
+    <div class="sheet" id="letter" hidden><div class="card form"><h2 id="letterT"></h2><p id="letterW"></p>
+      <div class="acts"><button class="b" type="button" data-a="letterOk">잘 먹을게요</button><button class="b main" type="button" data-a="letterRe">나도 답장하기</button></div></div></div>
     <div class="sheet" id="ask" hidden>
       <div class="card">
         <h2 id="askTitle"></h2>
@@ -129,13 +141,13 @@ h1{white-space:nowrap;text-shadow:0 0 3px #1c2442,0 0 3px #1c2442,0 2px 0 #1c244
     </div>
     <div class="sheet" id="share" hidden>
       <div class="card">
-        <h2>자랑 카드</h2>
+        <h2>친구에게 보내기</h2>
         <img id="shareImg" alt="내가 만든 결과 카드">
-        <p id="shareNote">이미지를 길게 눌러 저장하거나, 이 화면을 캡처해서 입주민 단톡방에 올려 주세요.</p>
-        <small class="note">링크를 받은 친구의 광장에 내 캐릭터, 한마디, 트리가 나타나요.</small>
+        <p id="shareNote">링크를 받은 친구는 내 골목에 놀러 올 수 있어요.</p>
+        <small class="note">그림만 보내려면 이미지를 길게 누르거나 저장해 주세요.</small>
         <input type="text" id="nick" maxlength="14" placeholder="이름이나 닉네임 (예: 준/서초)">
-        <button class="b main" data-a="shareLink">링크 보내기 (내 캐릭터와 트리)</button>
-        <div class="acts"><button class="b" data-a="shareClose">닫기</button><button class="b" id="saveBtn" data-a="shareSave" hidden>이미지 저장</button></div>
+        <button class="b main" data-a="shareLink">링크 보내기</button>
+        <div class="acts"><button class="b" data-a="shareClose">닫기</button><button class="b" id="saveBtn" data-a="shareSave" hidden>이미지로 저장</button></div>
       </div>
     </div>
   </div>
@@ -147,12 +159,12 @@ h1{white-space:nowrap;text-shadow:0 0 3px #1c2442,0 0 3px #1c2442,0 2px 0 #1c244
 const $ = id => document.getElementById(id);
 const stage = $('stage'), cv = $('cv');
 const KEY = 'episode-winter-v1';
-const DEF = {cake: [], topper: '', bag: 0, rack: [], shared: {seo: 0, gang: 0}, eaten: 0, tree: [], star: true, lights: true, frost: 0, sound: true, nick: '', dark: false, carol: true};
+const DEF = {cake: [], topper: '', bag: 0, rack: [], shared: {seo: 0, gang: 0}, eaten: 0, tree: [], star: true, lights: true, frost: 0, sound: true, nick: '', dark: false, carol: true, made: 0, pend: 0, gifts: 0, sent: false, stamps: []};
 let S = JSON.parse(JSON.stringify(DEF));
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 S.shared = Object.assign({seo: 0, gang: 0}, S.shared);
-for (const k of ['tree', 'cake', 'rack']) if (!Array.isArray(S[k])) S[k] = [];
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+for (const k of ['tree', 'cake', 'rack', 'stamps']) if (!Array.isArray(S[k])) S[k] = [];
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} dirty(); }
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- 소리 ---------- */
@@ -350,7 +362,7 @@ function ornMesh(it) {
   else if (it.t === 'wish') { mesh(new THREE.PlaneGeometry(.95, .46), new THREE.MeshBasicMaterial({map: textTex(it.w || '소원', 2.06, '#fff4c8', '#5a3a1a', .42, '#d8a93a'), side: THREE.DoubleSide}), 0, 0, .08, m); }
   m.position.copy(onTree(it.p, it.t === 'wish' ? .22 : .13)); m.rotation.y = Math.atan2(it.p[0], it.p[2]); return m;
 }
-function fillTrees() { for (const t of trees) { while (t.og.children.length) t.og.remove(t.og.children[0]); (t.plaza && guest ? guest.t : S.tree).forEach(it => t.og.add(ornMesh(it))); } }
+function fillTrees() { for (const t of trees) { while (t.og.children.length) t.og.remove(t.og.children[0]); (t.plaza && guest ? guest.t || [] : S.tree).forEach(it => t.og.add(ornMesh(it))); } }
 
 /* ---------- 겨울 배경 ---------- */
 function pine(p, x, z, s) { const g = group(p, x, 0, z); g.scale.setScalar(s); cyl(.15, .15, .5, '#4a3226', 0, .2, 0, g, 6); [[1, 1.3, .95], [.78, 1.15, 1.7], [.52, 1, 2.4]].forEach(([r, h, y]) => { cone(r, h, '#2b5f50', 0, y, 0, g, 9); cone(r * .55, h * .5, '#dfe6f5', 0, y + h * .27, 0, g, 9); }); }
@@ -454,7 +466,7 @@ function fit(v, w, h, top, bot) {
   const snow = makeSnow(sc, 520, 34, 18, 22, 0); let t = 0;
   /* 펭귄은 화면 앞 눈밭(가게 버튼 아래)에서만 놀아요. x, d는 그 자리의 가로와 앞뒤 비율이에요 */
   const pg = makePenguin(sc), P = {x: .3, d: .5, tx: .7, td: .4, act: 'run', k: 0, dur: 9, yaw: 0, step: 0};
-  const xMax = () => stage.clientWidth < stage.clientHeight ? .88 : 1 - 280 / stage.clientWidth;
+  const xMax = () => stage.clientWidth < stage.clientHeight ? .88 : 1 - ($('tray').offsetWidth + 60) / stage.clientWidth;
   const ACTS = ['hop', 'spin', 'wave', 'slide', 'look'];
   const lead = {P, pg}; let pals = [];
   function nextAct(a, P = lead.P) { P.act = a; P.k = 0; P.dur = {run: 9, hop: 1.5, spin: 1.1, wave: 1.8, slide: 1.5, look: 1.4, yay: 1.3}[a]; if (a === 'run') { P.tx = .12 + Math.random() * (xMax() - .12); P.td = Math.random(); } if (a === 'slide') { P.tx = P.x < .5 ? Math.min(xMax(), P.x + .4) : Math.max(.12, P.x - .4); P.sx = P.x; } }
@@ -463,7 +475,7 @@ function fit(v, w, h, top, bot) {
     const layer = $('folks'), rest = Z.list.filter(f => f.id !== Z.me).map(f => [Math.random(), f]).sort((a, b) => a[0] - b[0]).map(q => q[1]);
     pals.forEach(k => drop(k.o.root)); layer.replaceChildren();
     pals = [mine(), ...rest].filter(Boolean).slice(0, stage.clientWidth < 700 ? 4 : 6).map((f, i, list) => {
-      const o = makeFolk(f, sc), el = document.createElement('div'), say = document.createElement('p'), tag = document.createElement('b');
+      const o = makeStar(f, sc), el = document.createElement('div'), say = document.createElement('p'), tag = document.createElement('b');
       say.hidden = true; tag.textContent = (f.b ? f.b + ' ' : '') + f.n; if (f.id === Z.me) tag.className = 'me'; el.append(say, tag); layer.append(el);
       const k = {f, o, el, say, line: -1, until: 0, P: {x: .12 + (i + .5) / list.length * (xMax() - .12), d: Math.random(), k: 0, yaw: 0, step: Math.random() * 6}}; nextAct('run', k.P); return k;
     });
@@ -501,12 +513,12 @@ function fit(v, w, h, top, bot) {
     if (P.k >= 1) nextAct(a === 'run' ? ACTS[Math.floor(Math.random() * ACTS.length)] : 'run', P);
   }
   const LB = [['cake', '케이크 만들기'], ['fish', '붕어빵 굽기'], ['tree', '트리 꾸미기']];
-  views.alley = {sc, cam, hint: '', enter: callPals, settle() { sc.updateMatrixWorld(); placePenguin(); placePals(); }, get minBot() { return stage.clientWidth < stage.clientHeight ? (stage.clientHeight < 640 ? 165 : 190) : stage.clientHeight < 520 ? 135 : 160; }, setup: setMoon, spot: v => shops.find(g => g.userData.v === v)?.position.x || 0, frame: a => ({t: [0, a < 1 ? 4.2 : 3.1, 0], d: [0, .13, 1], w: 12.9, h: 8.4}),
+  views.alley = {sc, cam, hint: '', enter() { callPals(); setTimeout(stampCheck, 700); }, settle() { sc.updateMatrixWorld(); placePenguin(); placePals(); }, get minBot() { return stage.clientWidth < stage.clientHeight ? (stage.clientHeight < 640 ? 165 : 190) : stage.clientHeight < 520 ? 135 : 160; }, setup: setMoon, spot: v => shops.find(g => g.userData.v === v)?.position.x || 0, frame: a => ({t: [0, a < 1 ? 4.2 : 3.1, 0], d: [0, .13, 1], w: 12.9, h: 8.4}),
     update(dt) { t += dt; snow(dt); blink(t); if (!calm) sc.rotation.y = Math.sin(t * .2) * .02; if (trip) return; sc.updateMatrixWorld(); if (!calm || P.act === 'yay') playPenguin(dt); placePenguin(); for (const k of pals) if (!calm || k.P.act === 'yay') playPenguin(dt, k.P, k.o); placePals(); },
     cardPose() { pg.tag.visible = true; P.act = 'wave'; P.k = .3; pg.g.rotation.set(0, 0, 0); pg.g.position.y = 0; pg.root.position.set(-2.2, 0, 3); pg.root.scale.setScalar(.62); pals.forEach((k, i) => { k.o.g.rotation.set(0, 0, 0); k.o.g.position.y = 0; k.o.root.position.set(-1 + i, 0, 3.2); k.o.root.scale.setScalar(.5); }); },
     up(e, moved) { if (moved) return; const who = pick(e, [pg.hit, ...pals.map(k => k.o.hit)], cam), pal = who && pals.find(k => k.o.hit === who.object); if (pal) return talkPal(pal); if (who) { nextAct('yay'); [784, 1047, 1319].forEach((f, i) => setTimeout(() => beep(f, .1, 'triangle', .05), i * 90)); return; } const h = pick(e, shops, cam); let o = h && h.object; while (o && !o.userData.v) o = o.parent; if (o) { beep(660); go(o.userData.v); } },
     floats: () => LB.map(([v, n], i) => ({p: [shops[i].position.x, -.15, 2.3], html: `<button class="b" data-a="go" data-v="${v}">${n}</button>`})),
-    left: () => '', tray: () => '<div class="r"><button class="b main" data-a="go" data-v="plaza">입주민 광장 놀러 가기</button></div>'};
+    left: () => '', tray: () => { const n = nextStep(); return `<div class="r"><button class="b main" data-a="step" data-v="${n ? n[0] : 'sent'}">${n ? (n[0] === 'me' ? '시작: 내 캐릭터 만들기' : '다음: ' + (n[0] === 'sent' ? '친구에게 보내기' : n[1])) : '친구에게 보내기'}</button><button class="b" data-a="go" data-v="plaza">광장</button>${ONLINE ? '<button class="b" data-a="rank">순위</button>' : ''}</div>`; }};
 }
 
 /* ---------- 케이크 ---------- */
@@ -677,14 +689,14 @@ let slots = [], sel = 0;
     up(e, moved) { if (moved) return; const h = pick(e, rackG.children, cam); let o = h && h.object; while (o && o.userData.i === undefined) o = o.parent; if (!o) return; const i = o.userData.i; sel = i; S.rack[i].cut ? fishAct('eat') : fishAct('cut'); },
     floats: () => slots.map((s, i) => { const B = (a, v, t) => `<button class="b main" data-a="${a}" data-i="${i}" data-v="${v}">${t}</button>`, wait = '<button class="b" disabled>굽는 중</button>'; return {p: [(i - (n - 1) / 2) * SP, .05, .95], html: s.st === 'empty' ? `<button class="b main" data-hold="${i}">꾹 눌러 붓기</button>` : s.st === 'full' ? B('fill', 'red', '팥') + B('fill', 'cus', '슈크림') : s.st === 'chosen' ? B('cover', '', '덮기') : s.st === 'covered' ? (s.a >= .8 ? B('flip', '', '뒤집기') : wait) : s.b >= .8 ? B('out', '', '꺼내기') : wait}; }),
     left: () => '',
-    tray() { if (!S.rack.length) return ''; const c = S.rack[sel].cut; return `<div class="r">${c ? '' : '<button class="b" data-a="cut">반 가르기</button>'}<button class="b" data-a="eat">먹기</button><button class="b" data-a="bag">트리에 걸기</button><button class="b" data-a="give" data-v="seo">서초 이웃에게</button><button class="b" data-a="give" data-v="gang">강남 이웃에게</button></div>`; },
+    tray() { if (!S.rack.length) return ''; const c = S.rack[sel].cut; return `<div class="r">${c ? '' : '<button class="b" data-a="cut">반 가르기</button>'}<button class="b" data-a="eat">먹기</button><button class="b" data-a="bag">트리에 걸기</button>${ONLINE ? `<button class="b main" data-a="gift" data-v="${giftTo}">친구에게 선물</button>` : '<button class="b" data-a="give" data-v="seo">서초 이웃에게</button><button class="b" data-a="give" data-v="gang">강남 이웃에게</button>'}</div>`; },
     act(a, v, i) {
       const s = slots[i]; if (!s) return;
       if (a === 'fill' && s.st === 'full') { s.f = v; s.st = 'chosen'; beep(520); }
       if (a === 'cover' && s.st === 'chosen') { s.st = 'covered'; beep(180, .15, 'square', .05); }
       if (a === 'flip' && s.st === 'covered' && s.a >= .8) { s.st = 'flipped'; s.spin = 1; s.told = false; beep(330, .1); }
       if (a === 'out' && s.st === 'flipped' && s.b >= .8) {
-        if (S.rack.length < n) { S.rack.push({f: s.f, a: +s.a.toFixed(2), b: +s.b.toFixed(2)}); sel = S.rack.length - 1; beep(700, .1, 'triangle'); } else { S.bag++; toast('식힘망이 꽉 차서 트리에 걸 붕어빵으로 담았어요'); }
+        if (S.rack.length < n) { S.rack.push({f: s.f, a: +s.a.toFixed(2), b: +s.b.toFixed(2)}); sel = S.rack.length - 1; beep(700, .1, 'triangle'); baked(s); } else { baked(s); S.bag++; toast('식힘망이 꽉 차서 트리에 걸 붕어빵으로 담았어요'); }
         Object.assign(s, free()); save(); drawRack();
       }
     }};
@@ -769,7 +781,7 @@ const folkCode = f => { const {p, t, ...r} = f; return `EPI1.${b64(new TextEncod
 function readCodes(t) { const out = []; for (const m of String(t).replace(/\s+/g, ' ').matchAll(/EPI1\.([\w-]{10,4000})\.([\w-]{0,4000})\./g)) { try { const f = cleanFolk({...JSON.parse(new TextDecoder().decode(unb64(m[1]))), p: m[2]}); if (f) out.push(f); } catch (e) {} } return out; }
 let Z = {me: '', list: []};
 try { const z = JSON.parse(localStorage.getItem(PKEY) || '{}'); Z.list = (Array.isArray(z.list) ? z.list : []).map(cleanFolk).filter(Boolean).slice(0, PMAX); Z.me = Z.list.some(f => f.id === z.me) ? z.me : ''; } catch (e) {}
-const saveZ = () => { try { localStorage.setItem(PKEY, JSON.stringify(Z)); return true; } catch (e) { return false; } };
+const saveZ = () => { try { localStorage.setItem(PKEY, JSON.stringify(ONLINE ? {me: Z.me, list: [mine()].filter(Boolean)} : Z)); return true; } catch (e) { return false; } };
 const mine = () => Z.list.find(f => f.id === Z.me);
 
 /* 사진을 56칸 도트 그림(15색)으로 바꿔요. 원본 사진은 저장하거나 보내지 않아요 */
@@ -845,13 +857,14 @@ function drop(o) { o.parent?.remove(o); o.traverse(m => { m.geometry?.dispose();
   const cam = new THREE.PerspectiveCamera(35, 1, .1, 200); lights(sc, '#b4c0f2', '#4a4668', .62, '#ffeccc', .55, [-5, 9, 9], 10);
   ground(sc); town(sc, -9); [[-6.4, -5, 1.2], [6.6, -4.8, 1.3], [-9.5, -3.5, 1.6], [9.6, -3.4, 1.6]].forEach(a => pine(sc, ...a));
   const ice = mesh(new THREE.CircleGeometry(3, 30), M('#a9bfe6'), 0, .015, 1.4, sc); ice.rotation.x = -Math.PI / 2; ice.scale.set(1.15, .8, 1);
-  const tg = group(sc, 0, 0, -3.4); tg.scale.setScalar(.62); makeTree(tg); trees[trees.length - 1].plaza = true;
+  const tg = group(sc, 0, 0, -3.4); tg.scale.setScalar(.62); makeTree(tg); trees[trees.length - 1].plaza = true; const table = group(sc, -1.95, 0, -1.75); table.scale.setScalar(.72);
   for (const x of [-3.1, 3.1]) { cyl(.05, .08, 2.6, '#252a3e', x, 1.3, -2.2, sc, 6); box(.3, .36, .3, glow('#ffe09a'), x, 2.7, -2.2, sc); halo(haloMat('#ffc46b', .55), 1.9, x, 2.7, -2.1, sc); }
   const snow = makeSnow(sc, 340, 26, 14, 18, 0), layer = $('folks'); let folks = [], t = 0, bx = 3, chat = 4;
   const all = () => [HOST, ...Z.list];
-  function build() { folks.forEach(k => { drop(k.o.root); k.el.remove(); }); folks = all().map(f => add(f)); }
+  function cake() { smallCake(table, guest ? guest.ck || [] : S.cake.map(i => ({...i, h: i.h || 0}))); }
+  function build() { const old = new Map(folks.map(k => [k.f.id, k])); folks.forEach(k => { drop(k.o.root); k.el.remove(); }); folks = all().map(f => { const k = add(f), o = old.get(f.id); if (o) for (const q of ['x', 'z', 'tx', 'tz', 'act', 'k', 'dur', 'yaw', 'step', 'line']) k[q] = o[q]; return k; }); cake(); }
   function add(f) {
-    const o = makeFolk(f, sc), el = document.createElement('div'), say = document.createElement('p'), tag = document.createElement('b'); say.hidden = true; tag.textContent = (f.b ? f.b + ' ' : '') + f.n; if (f.id === Z.me) tag.className = 'me'; el.append(say, tag); layer.append(el);
+    const o = makeStar(f, sc), el = document.createElement('div'), say = document.createElement('p'), tag = document.createElement('b'); say.hidden = true; tag.textContent = (f.b ? f.b + ' ' : '') + f.n; if (f.id === Z.me) tag.className = 'me'; el.append(say, tag); layer.append(el);
     o.hit.userData.f = f.id; const k = {f, o, el, say, line: -1, until: 0, x: (Math.random() * 2 - 1) * bx, z: -1 + Math.random() * 4.5, tx: 0, tz: 1, act: 'run', k: 0, dur: 3, yaw: 0, step: Math.random() * 6}; target(k); return k;
   }
   function target(k) { k.tx = (Math.random() * 2 - 1) * bx; k.tz = -1.3 + Math.random() * 5; }
@@ -869,11 +882,13 @@ function drop(o) { o.parent?.remove(o); o.traverse(m => { m.geometry?.dispose();
     const w = stage.clientWidth, h = stage.clientHeight;
     for (const k of folks) { k.o.root.position.set(k.x, 0, k.z); k.o.root.scale.setScalar(k.o.size); tmpV.set(k.x, (k.o.top + k.o.g.position.y) * k.o.size, k.z).project(cam); const X = (tmpV.x + 1) / 2 * w; k.el.style.transform = `translate(${Math.round(X)}px,${Math.round((1 - tmpV.y) / 2 * h)}px) translate(-50%,-100%)`; k.el.style.zIndex = k.say.hidden ? Math.round(k.z * 10) + 20 : 200; if (!k.say.hidden) { const half = k.say.offsetWidth / 2 + 6; k.say.style.left = Math.max(half - X, Math.min(w - half - X, 0)) + 'px'; } }
   }
-  views.plaza = {sc, cam, get hint() { return guest ? `${guest.n}님이 꾸민 트리예요` : '캐릭터를 누르면 하고 싶은 말을 하나씩 들려줘요'; }, greet(id) { const k = folks.find(q => q.f.id === id); if (k) { k.act = 'yay'; k.k = 0; k.dur = 1.1; k.x = 0; k.z = 1.6; talk(k); k.until = t + 8; chat = 12; } }, frame: a => ({t: [0, 1.1, .9], d: [0, .62, 1], w: a < 1 ? 7 : 11, h: 6.4}), setup(a) { bx = a < 1 ? 2.8 : 5; },
-    enter() { layer.hidden = false; layer.replaceChildren(); build(); }, build, count: () => all().length,
+  views.plaza = {sc, cam, get hint() { return guest ? `${guest.n}님이 꾸민 트리${guest.ck?.length ? '와 케이크' : ''}예요` : '캐릭터를 누르면 하고 싶은 말을 하나씩 들려줘요'; }, greet(id, stay) { const k = folks.find(q => q.f.id === id); if (k) { if (stay) { k.act = 'yay'; k.k = 0; k.dur = 1.1; return; } k.act = 'yay'; k.k = 0; k.dur = 1.1; k.x = 0; k.z = 1.6; talk(k); k.until = t + 8; chat = 12; } }, frame: a => ({t: [0, 1.1, .9], d: [0, .62, 1], w: a < 1 ? 7 : 11, h: 6.4}), setup(a) { bx = a < 1 ? 2.8 : 5; },
+    enter() { layer.hidden = false; layer.replaceChildren(); build(); }, build, cake, count: () => ONLINE && NET.count ? NET.count : all().length,
     update(dt) { t += dt; snow(dt); blink(t); if (!folks.length) return; for (const k of folks) { if (!calm || k.act === 'yay') play(k, dt); if (!k.say.hidden && t > k.until) k.say.hidden = true; } chat -= dt; if (chat < 0 && !trip) { chat = 5 + Math.random() * 4; talk(folks[Math.floor(Math.random() * folks.length)], true); } if (!trip) put2(); else for (const k of folks) { k.o.root.position.set(k.x, 0, k.z); k.o.root.scale.setScalar(k.o.size); } },
-    up(e, moved) { if (moved) return; const h = pick(e, folks.map(k => k.o.hit), cam); if (!h) return; const k = folks.find(q => q.f.id === h.object.userData.f); k.act = 'yay'; k.k = 0; k.dur = 1.1; folks.forEach(q => { if (q !== k) q.say.hidden = true; }); talk(k); chat = 9; setGuest(k.f); beep(700, .08, 'triangle', .05); setTimeout(() => beep(980, .1, 'triangle', .05), 90); },
-    left: () => '', tray: () => `<div class="r"><button class="b main" data-a="pzMake">${mine() ? '내 캐릭터 고치기' : '내 캐릭터 만들기'}</button>${mine() ? '<button class="b" data-a="pzSend">단톡방에 보내기</button>' : ''}<button class="b" data-a="pzOpen">친구 데려오기</button></div>`};
+    up(e, moved) { if (moved) return; const h = pick(e, folks.map(k => k.o.hit), cam); if (!h) return; const k = folks.find(q => q.f.id === h.object.userData.f); k.act = 'yay'; k.k = 0; k.dur = 1.1; folks.forEach(q => { if (q !== k) q.say.hidden = true; }); talk(k); chat = 9; setGuest(k.f); picked = ONLINE && !k.f.host && k.f.id !== Z.me ? k.f.id : ''; refresh(); beep(700, .08, 'triangle', .05); setTimeout(() => beep(980, .1, 'triangle', .05), 90); },
+    left: () => '', tray() {
+      const f = picked && Z.list.find(q => q.id === picked); if (f) return `<div class="r"><button class="b main" data-a="heart" data-v="${f.id}">♥ 하트</button><button class="b main" data-a="gift" data-v="${f.id}">붕어빵 선물</button><button class="b" data-a="${ADMINK ? 'adminHide' : 'report'}" data-v="${f.id}">${ADMINK ? '지우기' : '신고'}</button><button class="b" data-a="unpick">닫기</button></div>`;
+      return `<div class="r"><button class="b${mine() ? '' : ' main'}" data-a="pzMake">${mine() ? '내 캐릭터 고치기' : '나도 캐릭터 만들기'}</button>${ONLINE ? '<button class="b" data-a="rank">순위</button>' : '<button class="b" data-a="pzOpen">친구 데려오기</button>'}</div>`; }};
 }
 
 /* 캐릭터 만들기 화면 */
@@ -898,6 +913,7 @@ $('pzFile').addEventListener('change', e => {
   im.onerror = () => { URL.revokeObjectURL(u); toast('이 사진은 열 수 없어요. JPG나 PNG로 올려 주세요'); }; im.src = u;
 });
 for (const i of ['pzZoom', 'pzX', 'pzY']) $(i).addEventListener('input', () => { usePhoto(); preview(); });
+function closeShare() { $('share').hidden = true; if (cur === 'alley') setTimeout(stampCheck, 300); refresh(); }
 function showCode(t) { $('pzCode').value = t; $('codeBox').hidden = false; }
 async function copyText(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok); return true; } catch (e) { return false; } }
 function friendList() { const box = $('pzList'); box.replaceChildren(...Z.list.map(f => { const r = document.createElement('div'), n = document.createElement('span'), b = document.createElement('button'); n.textContent = (f.b ? f.b + ' ' : '') + f.n + (f.id === Z.me ? ' (나)' : ''); b.className = 'b'; b.type = 'button'; b.dataset.a = 'pzOut'; b.dataset.v = f.id; b.textContent = '내보내기'; r.append(n, b); return r; })); $('pzAll').hidden = Z.list.length < 2; }
@@ -909,7 +925,7 @@ function plazaClick(a, v, b) {
     if (D.m !== 'draw' && !D.p) { toast('사진을 먼저 골라 주세요'); return true; }
     const f = cleanFolk({...D, n: $('pzName').value, w: $('pzWords').value.split('\n')}); if (!f) { toast('닉네임을 적어 주세요'); $('pzName').focus(); return true; }
     if (f.m === 'draw') f.p = ''; const i = Z.list.findIndex(x => x.id === f.id); if (i >= 0) Z.list[i] = f; else { if (Z.list.length >= PMAX) { toast(`광장에는 ${PMAX}명까지 있을 수 있어요. 먼저 한 명을 내보내 주세요`); return true; } Z.list.push(f); } Z.me = f.id;
-    const ok = saveZ(); $('maker').hidden = true; if (cur === 'plaza') views.plaza.build(); if (cur === 'alley') views.alley.enter(); ding(); if (shareAfter) { shareAfter = false; openShare(); toast('캐릭터가 생겼어요! 이제 링크를 보내 보세요'); } else toast(ok ? `${f.n}, 광장에 왔어요!` : '이 브라우저에는 저장되지 않았어요');
+    const ok = saveZ(); $('maker').hidden = true; if (ONLINE) pushMe().then(() => sync()).catch(oops); if (cur === 'plaza') views.plaza.build(); if (cur === 'alley') views.alley.enter(); ding(); if (shareAfter) { shareAfter = false; openShare(); toast('캐릭터가 생겼어요! 이제 링크를 보내 보세요'); } else toast(ok ? `${f.n}, 광장에 왔어요!` : '이 브라우저에는 저장되지 않았어요');
   } else if (a === 'pzSend') shareLink();
   else if (a === 'pzOpen') { $('pzPaste').value = ''; friendList(); $('friends').hidden = false; }
   else if (a === 'pzAll') { const t = Z.list.map(f => `[겨울 골목 캐릭터] ${f.n}\n${folkCode(f)}`).join('\n'); copyText(t, `${Z.list.length}명을 모두 복사했어요`).then(ok => { if (!ok) showCode(t); }); }
@@ -962,8 +978,8 @@ async function readLink(text) {
 }
 let shareAfter = false;
 async function shareLink() {
-  const f = mine(); if (!f) { shareAfter = true; $('share').hidden = true; openMaker(); toast('먼저 내 캐릭터를 만들어 주세요'); return; }
-  const url = await makeLink(), text = `${f.n}님의 겨울 골목에 놀러 오세요!${f.w[0] ? `\n“${f.w[0]}”` : ''}`;
+  S.sent = true; save(); const f = mine(); if (!f) { shareAfter = true; $('share').hidden = true; openMaker(); toast('먼저 내 캐릭터를 만들어 주세요'); return; }
+  const url = ONLINE ? `${location.origin}/u/${f.id}` : await makeLink(), text = `${f.n}님의 겨울 골목에 놀러 오세요!${f.w[0] ? `\n“${f.w[0]}”` : ''}`;
   if (!window.claude && navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({title: '에피소드 겨울 골목', text, url}); return; } catch (e) { if (e.name === 'AbortError') return; } }
   if (!await copyText(text + '\n' + url, '링크를 복사했어요. 단톡방에 붙여 넣어 주세요')) showCode(text + '\n' + url);
 }
@@ -974,13 +990,112 @@ function welcome(f) {
 }
 /* 광장의 큰 트리는 방금 온 친구나 누른 친구의 트리로 바뀌어요 */
 let guest = null;
-function setGuest(f) { const g = f && f.id !== Z.me && f.t?.length ? f : null; if (g === guest) return; guest = g; fillTrees(); if (g) needFont(g.t.map(i => i.w || '').join('') + '소원', fillTrees); }
+function setGuest(f) { const g = f && !f.host && f.id !== Z.me && (f.t?.length || f.ck?.length) ? f : null; if (g === guest) return; guest = g; fillTrees(); if (cur === 'plaza') views.plaza.cake(); if (g) needFont(g.t.map(i => i.w || '').join('') + '소원', fillTrees); }
 async function arrive() {
   if (!/#v=/.test(location.hash)) return; const f = await readLink(location.hash); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   if (!f) { toast('링크가 잘렸거나 잘못됐어요. 다시 보내 달라고 해 주세요'); return; }
   if (trip) { trip = null; stage.classList.remove('moving'); setBlock(1); } if (cur !== 'plaza') show('plaza'); if (welcome(f)) { views.plaza.build(); views.plaza.greet(f.id); refresh(); }
 }
 addEventListener('hashchange', arrive);
+
+/* ---------- 함께하기: 도장, 선물, 하트, 순위 ---------- */
+const STEPS = [['me', '캐릭터'], ['cake', '케이크'], ['fish', '붕어빵'], ['tree', '트리'], ['sent', '보내기']];
+const stepDone = k => k === 'me' ? !!mine() : k === 'cake' ? S.cake.length > 0 : k === 'fish' ? S.made > 0 : k === 'tree' ? S.tree.length > 0 : !!S.sent;
+const nextStep = () => STEPS.find(s => !stepDone(s[0]));
+const bling = () => STEPS.every(s => stepDone(s[0])) ? 2 : S.made > 0 ? 1 : 0;
+function goStep(k) { if (k === 'me') openMaker(); else if (k === 'sent') openShare(); else go(k); }
+function stampCheck() { /* 골목으로 돌아왔을 때 새로 찍힌 도장을 알려 줘요 */
+  const now = STEPS.filter(s => stepDone(s[0])).map(s => s[0]), fresh = now.filter(k => !S.stamps.includes(k)); if (!fresh.length) return; S.stamps = now; save();
+  const n = nextStep(); ding(); toast(n ? `도장 쿵! 다음은 ${n[1]}${n[0] === 'sent' ? '예요. 친구에게 보내 보세요' : '예요'}` : '도장을 다 모았어요! 황금 붕어빵을 받았어요');
+}
+$('stats').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b || trip || document.querySelector('.sheet:not([hidden])')) return; beep(600); goStep(b.dataset.s); });
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+/* 케이크를 작게 줄여 담고 풀어요 */
+function packCake(list) { const cs = list.filter(i => i.t === 'c'), st = Math.max(1, cs.length / 170), out = []; for (let i = 0; i < cs.length; i += st) { const q = cs[Math.floor(i)]; out.push(Math.max(0, CREAMS.findIndex(c => c[0] === q.c)), q8(q.p[0], -2, 2), q8(q.p[1], -2, 2), q8(q.h || 0, 0, 2)); } for (const q of list.filter(i => i.t !== 'c').slice(-40)) out.push(q.t === 'b' ? 8 : 9, q8(q.p[0], -2, 2), q8(q.p[1], -2, 2), q8(q.h || 0, 0, 2)); return Uint8Array.from(out); }
+function unpackCake(u) { const o = []; for (let i = 0; i + 4 <= u.length && o.length < 230; i += 4) o.push({t: u[i] === 8 ? 'b' : u[i] === 9 ? 'k' : 'c', c: (CREAMS[u[i]] || CREAMS[0])[0], p: [d8(u[i + 1], -2, 2), d8(u[i + 2], -2, 2)], h: d8(u[i + 3], 0, 2)}); return o; }
+function smallCake(p, list) {
+  while (p.children.length) drop(p.children[0]); cyl(1.05, 1.15, .1, '#6b4430', 0, .62, 0, p, 18); cyl(.16, .3, .6, '#5c3a28', 0, .3, 0, p, 8); if (!list.length) return;
+  const g = group(p, 0, .68, 0); g.scale.setScalar(.42); cyl(2.25, 2.25, .08, '#d8a93a', 0, .04, 0, g, 24); cyl(2, 2, 1.2, '#f7ece2', 0, .68, 0, g, 24);
+  const cs = list.filter(i => i.t === 'c'), im = new THREE.InstancedMesh(new THREE.SphereGeometry(.21, 7, 5), M('#ffffff'), Math.max(1, cs.length)), o = new THREE.Object3D(), k = new THREE.Color(); im.setColorAt(0, k.set('#ffffff'));
+  cs.forEach((q, i) => { o.position.set(q.p[0], 1.34 + q.h, q.p[1]); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, k.set(q.c)); }); im.count = cs.length; im.frustumCulled = false; g.add(im);
+  for (const q of list) if (q.t !== 'c') { if (q.t === 'b') cone(.24, .46, '#e02733', q.p[0], 1.55 + q.h, q.p[1], g, 7).rotation.x = Math.PI; else { cyl(.08, .08, .7, '#e2343f', q.p[0], 1.6 + q.h, q.p[1], g, 6); ball(.12, glow('#ffd070'), q.p[0], 2.05 + q.h, q.p[1], g); } }
+}
+/* 들고 다니는 붕어빵, 1등 왕관, 하트 별 */
+function makeStar(f, p) {
+  const o = makeFolk(f, p); if (f.host) return o; const x = f.id === Z.me ? bling() : f.x, lit = c => M(c, {emissive: '#' + new THREE.Color(c).multiplyScalar(.35).getHexString()});
+  if (x) { const q = makeFish(lit(x === 2 ? '#ffcf3a' : '#cf8630')); q.scale.setScalar(x === 2 ? .36 : .28); q.rotation.x = Math.PI / 2; q.position.set(-.72, .78, .5); o.g.add(q); }
+  if (NET.crown.includes(f.id)) { const s = new THREE.Shape(); [[-.34, 0], [-.44, .46], [-.2, .27], [0, .6], [.2, .27], [.44, .46], [.34, 0]].forEach(([a, b], i) => s[i ? 'lineTo' : 'moveTo'](a, b)); mesh(new THREE.ExtrudeGeometry(s, {depth: .2, bevelEnabled: false}), lit('#ffcf3a'), 0, o.top - .1, -.1, o.g); o.top += .5; }
+  else if (NET.star.includes(f.id)) { mesh(new THREE.OctahedronGeometry(.22), lit('#ff7d9c'), 0, o.top + .12, 0, o.g); o.top += .35; }
+  return o;
+}
+/* 서버와 주고받기. 클로드 안에서는 서버 없이 혼자 놀아요 */
+const ONLINE = !window.claude && /(\.workers\.dev|^x\.test)$/.test(location.hostname), NET = {ver: '', folks: null, today: null, all: null, crown: [], star: [], gifts: [], hearts: 0, count: 0, ok: false};
+let KEYV = ''; try { KEYV = localStorage.getItem('episode-key') || ''; if (!/^[a-f0-9]{32}$/.test(KEYV)) { KEYV = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('episode-key', KEYV); } } catch (e) {}
+let ADMINK = ''; if (ONLINE) { const m = /#admin=([\w-]{8,80})/.exec(location.hash); try { if (m) { localStorage.setItem('episode-admin', m[1]); history.replaceState(null, '', '/'); } ADMINK = localStorage.getItem('episode-admin') || ''; } catch (e) {} }
+async function api(p, body, raw) { const r = await fetch('/api/' + p, {method: body ? 'POST' : 'GET', headers: {'x-me': Z.me, 'x-key': KEYV, ...(ADMINK && p === 'admin' ? {'x-admin': ADMINK} : {})}, body: body ? (raw ? body : JSON.stringify(body)) : undefined}), d = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(d.e || 'net'), {code: d.e || 'net'}); return d; }
+const oops = e => toast({slow: '조금 천천히 해 주세요. 잠시 뒤에 다시 돼요', again: '하트는 하루에 한 번씩 보낼 수 있어요', to: '그 친구를 찾지 못했어요', hidden: '신고가 모여 가려진 캐릭터예요', who: '먼저 내 캐릭터를 만들어 주세요'}[e.code] || '연결이 잠깐 끊겼어요. 다시 해 주세요');
+function fromNet(d) { let t = [], c = []; try { t = unpackTree(unb64(d.tr || ''), d.wl); c = unpackCake(unb64(d.ck || '')); } catch (e) {} const f = cleanFolk({...d, t}); if (f) { f.ck = c; f.x = [1, 2].includes(d.x) ? d.x : 0; } return f; }
+let sentMe = '', pushT = 0;
+async function pushMe() {
+  const f = mine(); if (!ONLINE || !f) return; const tr = packTree(S.tree), {t, ck, ...q} = f, body = {...q, tr: b64(tr.u), wl: tr.wl, ck: b64(packCake(S.cake)), tp: S.topper, x: bling()}, s = JSON.stringify(body); if (s === sentMe) return;
+  try { await api('me', body); sentMe = s; } catch (e) { if (e.code === 'taken') { const old = f.id; f.id = uid(); if (Z.me === old) Z.me = f.id; saveZ(); return pushMe(); } throw e; }
+  flushBakes();
+}
+function dirty() { if (!ONLINE) return; clearTimeout(pushT); pushT = setTimeout(() => pushMe().catch(() => {}), 3000); }
+let flushing = false;
+async function flushBakes() { if (!ONLINE || flushing || !mine() || !(S.pend > 0)) return; flushing = true; try { const n = Math.min(6, S.pend); await api('bake', {num: n}); S.pend -= n; save(); } catch (e) { if (e.code === 'slow') { S.pend = 0; save(); } } flushing = false; }
+function baked(s) { S.made++; const good = b => b >= .7 && b < 1.3; if (good(s.a) && good(s.b)) { S.pend++; toast('노릇노릇 완벽해요!'); if (mine()) setTimeout(() => pushMe().then(flushBakes).catch(() => {}), 400); } save(); }
+async function sync(see) {
+  if (!ONLINE) return; let d; try { d = await api(`world?v=${see ? '' : NET.ver}${see ? '&see=' + see : ''}`); } catch (e) { NET.ok = false; return; }
+  const first = !NET.ok; NET.ok = true; const deco = NET.crown + '|' + NET.star; Object.assign(NET, {ver: d.ver, today: d.today, all: d.all, crown: d.crown || [], star: d.star || [], gifts: d.gifts || [], hearts: d.hearts || 0, count: d.count});
+  if (d.folks) { const me = mine(); Z.list = [me, ...d.folks.filter(f => f.id !== Z.me).map(fromNet)].filter(Boolean).slice(0, PMAX + 4); if (guest) { const g = Z.list.find(f => f.id === guest.id); if (g) guest = g; } }
+  if (d.folks || deco !== NET.crown + '|' + NET.star) { if (cur === 'plaza' && !trip) views.plaza.build(); if (cur === 'alley' && !trip && first) views.alley.enter(); }
+  letter();
+}
+/* 선물 */
+let giftTo = '', giftFish = null;
+function openGift(to) {
+  if (!mine()) { openMaker(); toast('먼저 내 캐릭터를 만들어 주세요'); return; } const fs = Z.list.filter(f => f.id !== Z.me); if (!fs.length) { toast('아직 이웃이 없어요. 링크를 보내 친구를 불러 주세요'); return; }
+  giftFish = cur === 'fish' ? S.rack[sel] : S.rack[0]; if (!giftFish) { toast('선물할 붕어빵이 없어요. 노점에서 구워 오세요'); return; }
+  giftTo = to || ''; $('giftWho').innerHTML = fs.map(f => `<button type="button" class="b" data-a="giftPick" data-v="${f.id}" aria-pressed="${f.id === giftTo}">${esc(f.n)}</button>`).join(''); $('giftMsg').value = ''; $('gift').hidden = false;
+}
+async function sendGift(b) {
+  if (!giftTo) { toast('누구에게 보낼지 골라 주세요'); return; } const f = giftFish, i = S.rack.indexOf(f); if (i < 0) { $('gift').hidden = true; return; } b.disabled = true;
+  try { await pushMe(); await api('gift', {to: giftTo, f: f.f, w: $('giftMsg').value}); S.rack.splice(S.rack.indexOf(f), 1); S.gifts++; save(); views.fish.drawRack(); $('gift').hidden = true; ding(); toast(`${Z.list.find(q => q.id === giftTo)?.n || '친구'}님에게 붕어빵을 보냈어요!`); sync(); } catch (e) { oops(e); } b.disabled = false; refresh();
+}
+let open1 = null; const seen = new Set();
+function letter() { if (open1 || trip || document.querySelector('.sheet:not([hidden])')) return; const g = NET.gifts.find(q => !seen.has(q.id)); if (!g) return; open1 = g; $('letterT').textContent = `${g.n}님이 ${g.f === 'cus' ? '슈크림' : '팥'} 붕어빵을 보냈어요!`; $('letterW').textContent = g.w ? `“${g.w}”` : '따뜻할 때 드세요'; $('letter').hidden = false; ding(); }
+function closeLetter(reply) { const g = open1; open1 = null; $('letter').hidden = true; if (!g) return; seen.add(g.id); S.bag++; save(); api('seen', {gift: g.id}).catch(() => {}); if (reply) { if (S.rack.length) openGift(g.a); else { giftTo = g.a; go('fish'); toast(`${g.n}님에게 보낼 붕어빵을 구워 주세요`); } } else toast('받은 붕어빵은 트리에 걸 수 있어요'); }
+/* 순위 */
+let rankTab = 'today';
+function openRank() { drawRank(); $('rank').hidden = false; sync().then(() => { if (!$('rank').hidden) drawRank(); }); }
+function drawRank() {
+  const r = NET[rankTab]; for (const b of document.querySelectorAll('[data-a=rankTab]')) b.setAttribute('aria-pressed', b.dataset.v === rankTab); if (!r) { $('rankBody').innerHTML = '<p>순위를 불러오는 중이에요.</p>'; return; }
+  const {seo, gang} = r.team, all = seo + gang, w = all ? Math.round(seo / all * 100) : 50, li = (t, u, a) => `<section><h3>${t}</h3>${a.length ? `<ol>${a.map(q => `<li${q.id === Z.me ? ' class="me"' : ''}><span>${esc(q.n)}${q.b ? ` <i>${esc(q.b)}</i>` : ''}</span><b>${+q.s}${u}</b></li>`).join('')}</ol>` : '<p>아직 없어요. 첫 1등이 되어 보세요!</p>'}</section>`;
+  $('rankBody').innerHTML = `<section><h3>서초 대 강남</h3><div class="vs"><b style="width:${Math.max(18, Math.min(82, w))}%">서초 ${seo}</b><b>강남 ${gang}</b></div></section>` + li('붕어빵 장인', '개', r.bake) + li('인심왕', '개', r.gift) + li('인기왕', '하트', r.heart);
+}
+async function sendCard() { /* 카카오톡 미리보기에 뜰 내 그림 */
+  if (!ONLINE || !mine() || !cardPic) return; const f = mine(), c = document.createElement('canvas'); c.width = 1200; c.height = 630; const x = c.getContext('2d'); x.fillStyle = NIGHT; x.fillRect(0, 0, 1200, 630); for (let i = 0; i < 70; i++) { x.fillStyle = '#ffffff66'; x.fillRect((i * i * 53 + i * 397) % 1200, (i * i * 29 + i * 211) % 630, 6, 6); }
+  x.imageSmoothingEnabled = false; x.fillStyle = '#fff6e0'; x.fillRect(40, 45, 612, 540); x.drawImage(cardPic, 50, 55, 592, 520); x.textAlign = 'center'; const T = (s, y, z, col) => { x.fillStyle = col; x.font = `900 ${z}px "Noto Sans KR", sans-serif`; x.fillText(s, 925, y, 490); };
+  T(f.n + '님의', 215, 76, '#ffd36b'); T('겨울 골목', 305, 76, '#fff6e0'); if (f.w[0]) T(`“${f.w[0]}”`, 395, 36, '#fff6e0'); T('놀러 오세요!', 480, 44, '#ffd36b');
+  const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .85)); await pushMe(); await api('card', b, true);
+}
+let picked = '';
+function netClick(a, v, b) {
+  if (a === 'step') goStep(v); else if (a === 'rank') openRank(); else if (a === 'rankTab') { rankTab = v; drawRank(); }
+  else if (a === 'netClose') { for (const i of ['rank', 'gift']) $(i).hidden = true; } else if (a === 'gift') openGift(v); else if (a === 'giftPick') { giftTo = v; for (const q of $('giftWho').children) q.setAttribute('aria-pressed', q.dataset.v === v); } else if (a === 'giftSend') sendGift(b);
+  else if (a === 'letterOk') closeLetter(false); else if (a === 'letterRe') closeLetter(true);
+  else if (a === 'unpick') { picked = ''; setGuest(null); }
+  else if (a === 'heart') { if (!mine()) { openMaker(); toast('먼저 내 캐릭터를 만들어 주세요'); } else { b.disabled = true; pushMe().then(() => api('heart', {to: v})).then(() => { ding(); views.plaza.greet(v, true); toast('하트를 보냈어요'); sync(); }).catch(oops).finally(() => { b.disabled = false; }); } }
+  else if (a === 'report') { if (!mine()) toast('캐릭터를 만든 뒤 신고할 수 있어요'); else if (b.dataset.sure) pushMe().then(() => api('report', {to: v})).then(() => { picked = ''; Z.list = Z.list.filter(f => f.id !== v); setGuest(null); views.plaza.build(); refresh(); toast('신고했어요. 내 화면에서는 바로 숨겼어요'); }).catch(oops); else { b.dataset.sure = 1; b.textContent = '정말 신고할까요?'; return true; } }
+  else if (a === 'adminHide') { if (b.dataset.sure) api('admin', {act: 'hide', id: v}).then(() => { picked = ''; setGuest(null); sync(); refresh(); toast('지웠어요'); }).catch(() => toast('관리자 링크로 다시 들어와 주세요')); else { b.dataset.sure = 1; b.textContent = '정말 지울까요?'; return true; } }
+  else return false; return true;
+}
+async function boot() {
+  if (!ONLINE) return; const m = /^\/u\/([a-z0-9]{8,12})$/.exec(location.pathname); if (m) history.replaceState(null, '', '/'); await sync(m?.[1]);
+  if (m) { const f = Z.list.find(q => q.id === m[1]); if (f && !trip) { if (f.id !== Z.me) { picked = f.id; setGuest(f); } show('plaza'); views.plaza.greet(f.id); refresh(); toast(f.id === Z.me ? '내 골목이에요' : `${f.n}님의 골목에 놀러 왔어요!`); } }
+  pushMe().catch(() => {}); setInterval(() => { if (!document.hidden) { sync(); flushBakes(); } }, 20000);
+}
 
 /* ---------- 화면 전환과 조작 ---------- */
 let cur = 'alley', floatPos = [];
@@ -1038,7 +1153,8 @@ stage.addEventListener('click', e => {
   if (a === 'bgm') { S.carol = !S.carol; S.carol ? musicOn() : musicOff(); save(); refresh(); toast(S.carol ? '캐롤을 켰어요' : '캐롤을 껐어요'); return; }
   if (a === 'share') return openShare();
   if (a === 'shareLink') return shareLink();
-  if (a === 'shareClose') { $('share').hidden = true; return; }
+  if (a === 'shareClose') return closeShare();
+  if (netClick(a, v, b)) { if (!b.dataset.sure) refresh(); return; }
   if (a === 'shareSave') return saveCard();
   if (a === 'askCancel') { $('ask').hidden = true; askCb = null; return; }
   if (a === 'askOk') { const val = $('askInput').value.trim(), cb = askCb; $('ask').hidden = true; askCb = null; cb?.(val); return; }
@@ -1091,14 +1207,14 @@ function drawCard() {
   if (cur === 'fish') lines.push(S.rack.length ? S.rack.map(i => `${i.f === 'cus' ? '슈크림' : '팥'} ${doneLabel((i.a + i.b) / 2)}`).join(' · ') : '이제 구워 볼까요');
   if (cur === 'tree') { lines.push(`장식 ${S.tree.filter(i => i.t !== 'wire').length}개 · 전구 ${S.tree.reduce((q, i) => q + (i.t === 'wire' ? i.p.length : 0), 0)}알`); const w = S.tree.filter(i => i.t === 'wish').pop(); if (w) lines.push(`“${w.w}”`); }
   if (cur === 'plaza') lines.push(`캐릭터 ${views.plaza.count()}명이 모였어요`);
-  lines.push(`이웃에게 건넨 붕어빵 서초 ${S.shared.seo} · 강남 ${S.shared.gang}`);
+  lines.push(ONLINE ? `구운 붕어빵 ${S.made}개 · 선물한 붕어빵 ${S.gifts}개` : `이웃에게 건넨 붕어빵 서초 ${S.shared.seo} · 강남 ${S.shared.gang}`);
   x.imageSmoothingEnabled = false; x.fillStyle = '#fff6e0'; x.fillRect(50, 222, 980, 880); x.drawImage(cardPic, 60, 232, 960, 860);
   x.fillStyle = '#fff6e0'; x.font = '700 42px "Noto Sans KR", sans-serif'; let y = 1238 - lines.length * 27; lines.forEach(l => { x.fillText(l, W / 2, y, W - 80); y += 56; });
   x.fillStyle = '#c3cae3'; x.font = '900 34px "Noto Sans KR", sans-serif'; x.fillText(`${S.nick ? S.nick + ' · ' : ''}서초·강남 입주민의 2026 겨울`, W / 2, H - 26, W - 80);
   return c;
 }
 function renderCard() { const c = drawCard(); $('shareImg').src = c.toDataURL('image/png'); cardBlob = null; c.toBlob(b => { cardBlob = b; }, 'image/png'); }
-function openShare() { if (!R) return; $('nick').value = S.nick || ''; cardPic = shoot(); renderCard(); $('share').hidden = false; ding(); }
+function openShare() { if (!R) return; $('nick').value = S.nick || ''; cardPic = shoot(); $('nick').hidden = !!mine(); if (mine()) S.nick = mine().n; renderCard(); $('share').hidden = false; ding(); sendCard().catch(() => {}); }
 $('nick').addEventListener('input', e => { S.nick = e.target.value.trim(); save(); if (!$('share').hidden) renderCard(); });
 let DL = null;
 Promise.resolve(window.claude?.use?.('downloads')).then(d => { DL = d || null; $('saveBtn').hidden = !DL && !!window.claude; }).catch(() => {});
@@ -1116,7 +1232,7 @@ function saveCard() {
     toast('저장하지 못했어요. 이미지를 길게 눌러 주세요');
   });
 }
-function renderStats() { put($('stats'), [[S.shared.seo, '서초 붕어빵'], [S.shared.gang, '강남 붕어빵'], [S.tree.filter(i => i.t !== 'wire').length, '트리 장식'], [S.tree.filter(i => i.t === 'wish').length, '소원 카드']].map(([n, l]) => `<div><b>${+n || 0}</b><span>${l}</span></div>`).join('')); }
+function renderStats() { const n = nextStep(); put($('stats'), STEPS.map(([k, l]) => `<button type="button" data-s="${k}" class="${stepDone(k) ? 'on' : n && n[0] === k ? 'now' : ''}"><i>${stepDone(k) ? '✓' : ''}</i>${l}</button>`).join('')); }
 
 /* ---------- 크기와 그리기 ---------- */
 /* 도트 하나가 기기 화면의 정수 칸을 차지해야 글자가 고르게 보여요 */
@@ -1128,7 +1244,7 @@ const ro = new ResizeObserver(resize); ro.observe(stage);
 function needFont(txt, then) { document.fonts?.load('900 40px "Noto Sans KR"', txt).then(then).catch(() => {}); }
 needFont('케이크붕어빵트리서초강남' + NAME, () => signs.forEach(f => f()));
 needFont((S.topper || '2026 수고했어요') + '소원' + S.tree.map(i => i.w || '').join(''), () => { views.cake.setTopper(); fillTrees(); });
-arrive();
+arrive(); boot();
 let prev = performance.now(), lastHint = '';
 function loop(now) {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now; if (trip) travel(dt); V().update?.(dt);
