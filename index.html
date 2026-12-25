@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>에피소드 겨울 골목</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="에피소드 겨울 골목">
+<meta property="og:url" content="https://happypororo.github.io/episode-winter/">
+<meta property="og:image" content="https://happypororo.github.io/episode-winter/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="에피소드 겨울 골목">
-<meta property="og:description" content="케이크를 만들고, 붕어빵을 굽고, 트리를 꾸며 보세요">
+<meta property="og:description" content="붕어빵 굽고 트리 꾸미고, 내 캐릭터로 광장에 놀러 오세요">
 <meta name="claude:search" content="서초·강남 입주민이 함께 즐기는 도트 그림체의 3D 겨울 골목 놀이 페이지입니다. 왕관과 고글을 쓴 노란 펭귄이 뛰노는 눈 내리는 밤 골목에서 송년 케이크에 크림을 짜고, 붕어빵을 구워 이웃에게 건네고, 소원 카드와 전구로 트리를 꾸민 뒤, 오르골 캐롤을 들으며 결과를 자랑 카드 이미지로 만듭니다. 입주민 광장에서는 저마다 꾸미거나 사진으로 만든 캐릭터가 모여 놀며 하고 싶은 말을 들려줍니다. 크리스마스 미니게임, 픽셀 아트, 입주민 송년 이벤트 페이지라고도 부를 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
@@ -94,14 +101,14 @@ h1{white-space:nowrap;text-shadow:0 0 3px #1c2442,0 0 3px #1c2442,0 2px 0 #1c244
       <div><div class="t">만드는 방법</div><div class="r" id="pzMode"></div></div>
       <div id="pzPhotoBox"><label for="pzFile">사진이나 그림</label><input type="file" id="pzFile" accept="image/*"><small id="pzPhotoNote"></small>
         <div id="pzCrop"><label for="pzZoom">크기</label><input type="range" id="pzZoom" min="1" max="4" step="0.05" value="1"><label for="pzX">왼쪽·오른쪽</label><input type="range" id="pzX" min="-1" max="1" step="0.02" value="0"><label for="pzY">위·아래</label><input type="range" id="pzY" min="-1" max="1" step="0.02" value="0"></div>
-        <small>작은 도트 그림으로 바뀌어 코드에 담겨요. 코드를 받은 사람은 볼 수 있으니 본인 사진이나 직접 만든 그림만 써 주세요.</small></div>
+        <small>작은 도트 그림으로 바뀌어 링크에 담겨요. 링크를 받은 사람은 볼 수 있으니 본인 사진이나 직접 만든 그림만 써 주세요.</small></div>
       <div id="pzDress"><div class="t">동물</div><div class="r" id="pzAnimal"></div><div class="t">몸 색</div><div class="r" id="pzColor"></div><div class="t">머리</div><div class="r" id="pzHat"></div><div class="t">목도리</div><div class="r" id="pzScarf"></div></div>
       <div><label for="pzWords">하고 싶은 말</label><textarea id="pzWords" maxlength="260" placeholder="한 줄에 하나씩 적어요&#10;메리 크리스마스!&#10;내일 같이 산책해요"></textarea><small>6줄까지, 한 줄에 40자까지예요. 캐릭터를 누를 때마다 한 줄씩 나와요.</small></div>
       <div class="acts"><button class="b" type="button" data-a="pzClose">취소</button><button class="b main" type="button" data-a="pzSave">광장에 보내기</button></div>
     </div></div>
     <div class="sheet" id="friends" hidden><div class="card form">
       <h2>친구 데려오기</h2>
-      <div><label for="pzPaste">단톡방에서 받은 코드</label><textarea id="pzPaste" placeholder="여러 명의 메시지를 한꺼번에 붙여 넣어도 돼요"></textarea></div>
+      <div><label for="pzPaste">단톡방에서 받은 링크나 코드</label><textarea id="pzPaste" placeholder="여러 명의 메시지를 한꺼번에 붙여 넣어도 돼요"></textarea></div>
       <button class="b main" type="button" data-a="pzJoin">광장으로 데려오기</button>
       <small>데려온 친구는 이 기기에만 남아요.</small>
       <div id="pzList"></div>
@@ -109,8 +116,8 @@ h1{white-space:nowrap;text-shadow:0 0 3px #1c2442,0 0 3px #1c2442,0 2px 0 #1c244
       <button class="b" type="button" data-a="pzClose">닫기</button>
     </div></div>
     <div class="sheet" id="codeBox" hidden><div class="card form">
-      <h2>캐릭터 코드</h2><p>아래 글을 길게 눌러 모두 복사한 뒤 단톡방에 붙여 넣어 주세요.</p>
-      <textarea id="pzCode" readonly aria-label="캐릭터 코드"></textarea>
+      <h2>단톡방에 보낼 글</h2><p>아래 글을 길게 눌러 모두 복사한 뒤 단톡방에 붙여 넣어 주세요.</p>
+      <textarea id="pzCode" readonly aria-label="단톡방에 보낼 글"></textarea>
       <button class="b" type="button" data-a="pzClose">닫기</button>
     </div></div>
     <div class="sheet" id="ask" hidden>
@@ -125,9 +132,10 @@ h1{white-space:nowrap;text-shadow:0 0 3px #1c2442,0 0 3px #1c2442,0 2px 0 #1c244
         <h2>자랑 카드</h2>
         <img id="shareImg" alt="내가 만든 결과 카드">
         <p id="shareNote">이미지를 길게 눌러 저장하거나, 이 화면을 캡처해서 입주민 단톡방에 올려 주세요.</p>
-        <small class="note">꾸민 케이크와 트리는 이 기기에만 남아요.</small>
+        <small class="note">링크를 받은 친구의 광장에 내 캐릭터, 한마디, 트리가 나타나요.</small>
         <input type="text" id="nick" maxlength="14" placeholder="이름이나 닉네임 (예: 준/서초)">
-        <div class="acts"><button class="b" data-a="shareClose">닫기</button><button class="b main" id="saveBtn" data-a="shareSave" hidden>이미지 저장</button></div>
+        <button class="b main" data-a="shareLink">링크 보내기 (내 캐릭터와 트리)</button>
+        <div class="acts"><button class="b" data-a="shareClose">닫기</button><button class="b" id="saveBtn" data-a="shareSave" hidden>이미지 저장</button></div>
       </div>
     </div>
   </div>
@@ -342,7 +350,7 @@ function ornMesh(it) {
   else if (it.t === 'wish') { mesh(new THREE.PlaneGeometry(.95, .46), new THREE.MeshBasicMaterial({map: textTex(it.w || '소원', 2.06, '#fff4c8', '#5a3a1a', .42, '#d8a93a'), side: THREE.DoubleSide}), 0, 0, .08, m); }
   m.position.copy(onTree(it.p, it.t === 'wish' ? .22 : .13)); m.rotation.y = Math.atan2(it.p[0], it.p[2]); return m;
 }
-function fillTrees() { for (const t of trees) { while (t.og.children.length) t.og.remove(t.og.children[0]); S.tree.forEach(it => t.og.add(ornMesh(it))); } }
+function fillTrees() { for (const t of trees) { while (t.og.children.length) t.og.remove(t.og.children[0]); (t.plaza && guest ? guest.t : S.tree).forEach(it => t.og.add(ornMesh(it))); } }
 
 /* ---------- 겨울 배경 ---------- */
 function pine(p, x, z, s) { const g = group(p, x, 0, z); g.scale.setScalar(s); cyl(.15, .15, .5, '#4a3226', 0, .2, 0, g, 6); [[1, 1.3, .95], [.78, 1.15, 1.7], [.52, 1, 2.4]].forEach(([r, h, y]) => { cone(r, h, '#2b5f50', 0, y, 0, g, 9); cone(r * .55, h * .5, '#dfe6f5', 0, y + h * .27, 0, g, 9); }); }
@@ -718,6 +726,8 @@ let orn = 'ball', ballCol = BALLS[0], pendingWish = '';
     tray: () => (orn === 'ball' ? `<div class="r">${BALLS.map((c, i) => `<button class="sw" data-a="ball" data-v="${c}" aria-label="방울 색 ${i + 1}" aria-pressed="${c === ballCol}"><i style="background:${c}"></i></button>`).join('')}</div>` : '') + `<div class="r">${ORN.map(([k, n]) => `<button class="b" data-a="orn" data-v="${k}" aria-pressed="${k === orn}">${n}${k === 'fish' ? ' ' + S.bag : ''}</button>`).join('')}</div>`};
 }
 
+const SITE = 'https://happypororo.github.io/episode-winter/', TK = ['ribbon', 'candy', 'fish', 'wish'], q8 = (v, a, b) => Math.max(0, Math.min(255, Math.round((v - a) / (b - a) * 255))), d8 = (v, a, b) => +(a + v / 255 * (b - a)).toFixed(2);
+const at3 = p => [q8(+p[0] || 0, -4, 4), q8(+p[1] || 0, -1, 8), q8(+p[2] || 0, -4, 4)], un3 = (u, i) => [d8(u[i], -4, 4), d8(u[i + 1], -1, 8), d8(u[i + 2], -4, 4)];
 /* ---------- 입주민 광장: 저마다 만든 캐릭터가 모여 놀아요 ---------- */
 const PKEY = 'episode-plaza-v1', ANIMALS = [['bear', '곰'], ['rabbit', '토끼'], ['cat', '고양이'], ['dog', '강아지'], ['penguin', '펭귄']];
 const BODY = ['#f5d04c', '#f29ab2', '#8fc7f0', '#9fd38a', '#c9a27a', '#f6f1e6', '#b79be0', '#5a5f78'], HATS = [['none', '없음'], ['santa', '산타 모자'], ['beanie', '털모자'], ['crown', '왕관'], ['bow', '리본']];
@@ -729,12 +739,12 @@ function cleanFolk(d) {
   if (!d || typeof d !== 'object') return null;
   const one = (v, list, def) => list.includes(v) ? v : def, txt = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, ' ').trim().slice(0, n) : '';
   const o = {id: typeof d.id === 'string' && /^[a-z0-9]{4,12}$/.test(d.id) && d.id !== 'pororo' ? d.id : uid(), n: txt(d.n, 10), b: one(d.b, HOMES, ''), a: one(d.a, ANIMALS.map(x => x[0]), 'bear'), c: one(d.c, BODY, BODY[0]), h: one(d.h, HATS.map(x => x[0]), 'none'), s: one(d.s, SCARF, 'none'), m: one(d.m, ['draw', 'face', 'cut'], 'draw'), w: (Array.isArray(d.w) ? d.w : []).map(x => txt(x, LONG)).filter(Boolean).slice(0, LINES), p: typeof d.p === 'string' && d.p.length === PLEN && /^[\w-]+$/.test(d.p) ? d.p : ''};
-  if (!o.p) o.m = 'draw'; return o.n ? o : null;
+  if (!o.p) o.m = 'draw'; if (Array.isArray(d.t) && d.t.length) { const q = packTree(d.t.filter(i => i && typeof i === 'object' && Array.isArray(i.p) && (i.t !== 'wire' || i.p.every(Array.isArray)))); o.t = unpackTree(q.u, q.wl); } return o.n ? o : null;
 }
 const PBYTES = 45 + PN * PN / 2, PLEN = Math.ceil(PBYTES * 4 / 3);
 const b64 = u => { let s = ''; for (const x of u) s += String.fromCharCode(x); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-const folkCode = f => { const {p, ...r} = f; return `EPI1.${b64(new TextEncoder().encode(JSON.stringify(r)))}.${f.m === 'draw' ? '' : p}.`; };
+const folkCode = f => { const {p, t, ...r} = f; return `EPI1.${b64(new TextEncoder().encode(JSON.stringify(r)))}.${f.m === 'draw' ? '' : p}.`; };
 function readCodes(t) { const out = []; for (const m of String(t).replace(/\s+/g, ' ').matchAll(/EPI1\.([\w-]{10,4000})\.([\w-]{0,4000})\./g)) { try { const f = cleanFolk({...JSON.parse(new TextDecoder().decode(unb64(m[1]))), p: m[2]}); if (f) out.push(f); } catch (e) {} } return out; }
 let Z = {me: '', list: []};
 try { const z = JSON.parse(localStorage.getItem(PKEY) || '{}'); Z.list = (Array.isArray(z.list) ? z.list : []).map(cleanFolk).filter(Boolean).slice(0, PMAX); Z.me = Z.list.some(f => f.id === z.me) ? z.me : ''; } catch (e) {}
@@ -814,7 +824,7 @@ function drop(o) { o.parent?.remove(o); o.traverse(m => { m.geometry?.dispose();
   const cam = new THREE.PerspectiveCamera(35, 1, .1, 200); lights(sc, '#b4c0f2', '#4a4668', .62, '#ffeccc', .55, [-5, 9, 9], 10);
   ground(sc); town(sc, -9); [[-6.4, -5, 1.2], [6.6, -4.8, 1.3], [-9.5, -3.5, 1.6], [9.6, -3.4, 1.6]].forEach(a => pine(sc, ...a));
   const ice = mesh(new THREE.CircleGeometry(3, 30), M('#a9bfe6'), 0, .015, 1.4, sc); ice.rotation.x = -Math.PI / 2; ice.scale.set(1.15, .8, 1);
-  const tg = group(sc, 0, 0, -3.4); tg.scale.setScalar(.62); makeTree(tg);
+  const tg = group(sc, 0, 0, -3.4); tg.scale.setScalar(.62); makeTree(tg); trees[trees.length - 1].plaza = true;
   for (const x of [-3.1, 3.1]) { cyl(.05, .08, 2.6, '#252a3e', x, 1.3, -2.2, sc, 6); box(.3, .36, .3, glow('#ffe09a'), x, 2.7, -2.2, sc); halo(haloMat('#ffc46b', .55), 1.9, x, 2.7, -2.1, sc); }
   const snow = makeSnow(sc, 340, 26, 14, 18, 0), layer = $('folks'); let folks = [], t = 0, bx = 3, chat = 4;
   const all = () => [HOST, ...Z.list];
@@ -838,10 +848,10 @@ function drop(o) { o.parent?.remove(o); o.traverse(m => { m.geometry?.dispose();
     const w = stage.clientWidth, h = stage.clientHeight;
     for (const k of folks) { k.o.root.position.set(k.x, 0, k.z); k.o.root.scale.setScalar(k.o.size); tmpV.set(k.x, (k.o.top + k.o.g.position.y) * k.o.size, k.z).project(cam); const X = (tmpV.x + 1) / 2 * w; k.el.style.transform = `translate(${Math.round(X)}px,${Math.round((1 - tmpV.y) / 2 * h)}px) translate(-50%,-100%)`; k.el.style.zIndex = k.say.hidden ? Math.round(k.z * 10) + 20 : 200; if (!k.say.hidden) { const half = k.say.offsetWidth / 2 + 6; k.say.style.left = Math.max(half - X, Math.min(w - half - X, 0)) + 'px'; } }
   }
-  views.plaza = {sc, cam, hint: '캐릭터를 누르면 하고 싶은 말을 하나씩 들려줘요', frame: a => ({t: [0, 1.1, .9], d: [0, .62, 1], w: a < 1 ? 7 : 11, h: 6.4}), setup(a) { bx = a < 1 ? 2.8 : 5; },
+  views.plaza = {sc, cam, get hint() { return guest ? `${guest.n}님이 꾸민 트리예요` : '캐릭터를 누르면 하고 싶은 말을 하나씩 들려줘요'; }, greet(id) { const k = folks.find(q => q.f.id === id); if (k) { k.act = 'yay'; k.k = 0; k.dur = 1.1; k.x = 0; k.z = 1.6; talk(k); k.until = t + 8; chat = 12; } }, frame: a => ({t: [0, 1.1, .9], d: [0, .62, 1], w: a < 1 ? 7 : 11, h: 6.4}), setup(a) { bx = a < 1 ? 2.8 : 5; },
     enter() { layer.hidden = false; build(); }, build, count: () => all().length,
     update(dt) { t += dt; snow(dt); blink(t); if (!folks.length) return; for (const k of folks) { if (!calm || k.act === 'yay') play(k, dt); if (!k.say.hidden && t > k.until) k.say.hidden = true; } chat -= dt; if (chat < 0 && !trip) { chat = 5 + Math.random() * 4; talk(folks[Math.floor(Math.random() * folks.length)], true); } if (!trip) put2(); else for (const k of folks) { k.o.root.position.set(k.x, 0, k.z); k.o.root.scale.setScalar(k.o.size); } },
-    up(e, moved) { if (moved) return; const h = pick(e, folks.map(k => k.o.hit), cam); if (!h) return; const k = folks.find(q => q.f.id === h.object.userData.f); k.act = 'yay'; k.k = 0; k.dur = 1.1; folks.forEach(q => { if (q !== k) q.say.hidden = true; }); talk(k); chat = 9; beep(700, .08, 'triangle', .05); setTimeout(() => beep(980, .1, 'triangle', .05), 90); },
+    up(e, moved) { if (moved) return; const h = pick(e, folks.map(k => k.o.hit), cam); if (!h) return; const k = folks.find(q => q.f.id === h.object.userData.f); k.act = 'yay'; k.k = 0; k.dur = 1.1; folks.forEach(q => { if (q !== k) q.say.hidden = true; }); talk(k); chat = 9; setGuest(k.f); beep(700, .08, 'triangle', .05); setTimeout(() => beep(980, .1, 'triangle', .05), 90); },
     left: () => '', tray: () => `<div class="r"><button class="b main" data-a="pzMake">${mine() ? '내 캐릭터 고치기' : '내 캐릭터 만들기'}</button>${mine() ? '<button class="b" data-a="pzSend">단톡방에 보내기</button>' : ''}<button class="b" data-a="pzOpen">친구 데려오기</button></div>`};
 }
 
@@ -873,23 +883,83 @@ function friendList() { const box = $('pzList'); box.replaceChildren(...Z.list.m
 function plazaClick(a, v, b) {
   if (a === 'pzMake') openMaker();
   else if (a === 'pzSet') { D[b.dataset.k] = v; if (b.dataset.k === 'm') { D.p = ''; usePhoto(); } drawMaker(); beep(500, .04); }
-  else if (a === 'pzClose') { for (const i of ['maker', 'friends', 'codeBox']) $(i).hidden = true; }
+  else if (a === 'pzClose') { shareAfter = false; for (const i of ['maker', 'friends', 'codeBox']) $(i).hidden = true; }
   else if (a === 'pzSave') {
     if (D.m !== 'draw' && !D.p) { toast('사진을 먼저 골라 주세요'); return true; }
     const f = cleanFolk({...D, n: $('pzName').value, w: $('pzWords').value.split('\n')}); if (!f) { toast('닉네임을 적어 주세요'); $('pzName').focus(); return true; }
     if (f.m === 'draw') f.p = ''; const i = Z.list.findIndex(x => x.id === f.id); if (i >= 0) Z.list[i] = f; else { if (Z.list.length >= PMAX) { toast(`광장에는 ${PMAX}명까지 있을 수 있어요. 먼저 한 명을 내보내 주세요`); return true; } Z.list.push(f); } Z.me = f.id;
-    const ok = saveZ(); $('maker').hidden = true; views.plaza.build(); ding(); toast(ok ? `${f.n}, 광장에 왔어요!` : '이 브라우저에는 저장되지 않았어요');
-  } else if (a === 'pzSend') { const t = `[겨울 골목 캐릭터] ${mine().n}\n${folkCode(mine())}`; copyText(t, '코드를 복사했어요. 단톡방에 붙여 넣어 주세요').then(ok => { if (!ok) showCode(t); }); }
+    const ok = saveZ(); $('maker').hidden = true; if (cur === 'plaza') views.plaza.build(); ding(); if (shareAfter) { shareAfter = false; openShare(); toast('캐릭터가 생겼어요! 이제 링크를 보내 보세요'); } else toast(ok ? `${f.n}, 광장에 왔어요!` : '이 브라우저에는 저장되지 않았어요');
+  } else if (a === 'pzSend') shareLink();
   else if (a === 'pzOpen') { $('pzPaste').value = ''; friendList(); $('friends').hidden = false; }
   else if (a === 'pzAll') { const t = Z.list.map(f => `[겨울 골목 캐릭터] ${f.n}\n${folkCode(f)}`).join('\n'); copyText(t, `${Z.list.length}명을 모두 복사했어요`).then(ok => { if (!ok) showCode(t); }); }
-  else if (a === 'pzOut') { Z.list = Z.list.filter(f => f.id !== v); if (Z.me === v) Z.me = ''; saveZ(); friendList(); views.plaza.build(); }
+  else if (a === 'pzOut') { Z.list = Z.list.filter(f => f.id !== v); if (Z.me === v) Z.me = ''; if (guest?.id === v) setGuest(null); saveZ(); friendList(); views.plaza.build(); }
   else if (a === 'pzJoin') {
-    const got = readCodes($('pzPaste').value); if (!got.length) { toast('캐릭터 코드를 찾지 못했어요. 메시지를 통째로 붙여 넣어 주세요'); return true; }
-    let n = 0, full = false; for (const f of got) { const i = Z.list.findIndex(x => x.id === f.id); if (i >= 0) { if (f.id !== Z.me) Z.list[i] = f; n++; } else if (Z.list.length < PMAX) { Z.list.push(f); n++; } else full = true; }
-    const ok = saveZ(); $('friends').hidden = true; views.plaza.build(); ding(); toast(!ok ? '데려왔지만 이 브라우저에는 저장되지 않았어요' : full ? `광장이 꽉 찼어요. ${PMAX}명까지 있을 수 있어요` : `${n}명이 광장에 왔어요!`);
+    const txt = $('pzPaste').value;
+    Promise.all((txt.match(/#v=[01][\w-]+/g) || []).slice(0, 60).map(readLink)).then(ls => {
+      const got = [...ls.filter(Boolean), ...readCodes(txt)]; if (!got.length) { toast('링크나 캐릭터 코드를 찾지 못했어요. 메시지를 통째로 붙여 넣어 주세요'); return; }
+      const came = new Set(); let full = false; for (const f of got) { const i = Z.list.findIndex(x => x.id === f.id); if (i >= 0) { if (f.id !== Z.me) Z.list[i] = f; came.add(f.id); } else if (Z.list.length < PMAX) { Z.list.push(f); came.add(f.id); } else full = true; }
+      const ok = saveZ(), last = got[got.length - 1]; $('friends').hidden = true; setGuest(last); views.plaza.build(); views.plaza.greet(last.id); ding(); refresh();
+      toast(!ok ? '데려왔지만 이 브라우저에는 저장되지 않았어요' : full ? `광장이 꽉 찼어요. ${PMAX}명까지 있을 수 있어요` : came.size === 1 ? `${last.n}님이 광장에 놀러 왔어요!` : `${came.size}명이 광장에 왔어요!`);
+    });
   } else return false;
   return true;
 }
+
+/* ---------- 링크로 보내기: 내 캐릭터, 한마디, 트리를 주소 뒤(#)에 담아요. # 뒤는 서버로 가지 않아요 ---------- */
+function packTree(list) {
+  const out = [], wl = []; let n = 0, bulbs = 0;
+  for (const it of list.slice(-90)) {
+    if (it.t === 'wire') { const p = it.p.slice(0, Math.min(120, 160 - bulbs)); if (p.length) { bulbs += p.length; out.push(9, p.length); p.forEach(q => out.push(...at3(q))); } }
+    else if (n < 60 && (it.t === 'ball' || TK.includes(it.t))) { n++; out.push(it.t === 'ball' ? Math.max(0, BALLS.indexOf(it.c)) : 5 + TK.indexOf(it.t), ...at3(it.p)); if (it.t === 'wish') wl.push(String(it.w || '소원').slice(0, 20)); }
+  }
+  return {u: Uint8Array.from(out), wl};
+}
+function unpackTree(u, wl) {
+  const out = []; let i = 0, w = 0;
+  while (i < u.length && out.length < 90) {
+    const k = u[i++];
+    if (k === 9) { const n = Math.min(120, u[i++] || 0), p = []; for (let j = 0; j < n && i + 3 <= u.length; j++, i += 3) p.push([...un3(u, i), j % 5]); if (p.length) out.push({t: 'wire', p}); }
+    else if (k < 9 && i + 3 <= u.length) { const it = {t: k < 5 ? 'ball' : TK[k - 5], c: k < 5 ? BALLS[k] : '#cf8630', p: un3(u, i)}; i += 3; if (it.t === 'wish') it.w = typeof wl?.[w] === 'string' ? wl[w++].replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, ' ').slice(0, 20) : '소원'; out.push(it); }
+    else break;
+  }
+  return out;
+}
+async function squeeze(u, T) { const r = new Blob([u]).stream().pipeThrough(new T('deflate-raw')).getReader(), a = []; let n = 0; for (;;) { const {done, value} = await r.read(); if (done) break; n += value.length; if (n > 30000) { r.cancel(); throw new Error('too big'); } a.push(value); } const o = new Uint8Array(n); n = 0; for (const x of a) { o.set(x, n); n += x.length; } return o; }
+async function makeLink() {
+  const {p, t, ...f} = mine(), tr = packTree(S.tree), j = new TextEncoder().encode(JSON.stringify({...f, wl: tr.wl, g: [S.shared.seo, S.shared.gang]})), ph = f.m !== 'draw' && p ? unb64(p).slice(0, PBYTES) : new Uint8Array(0), u = new Uint8Array(2 + j.length + ph.length + tr.u.length);
+  u[0] = j.length >> 8; u[1] = j.length & 255; u.set(j, 2); u.set(ph, 2 + j.length); u.set(tr.u, 2 + j.length + ph.length);
+  let s = '0' + b64(u); try { const z = '1' + b64(await squeeze(u, CompressionStream)); if (z.length < s.length) s = z; } catch (e) {}
+  return SITE + '#v=' + s;
+}
+async function readLink(text) {
+  const m = /#v=([01])([\w-]{20,12000})/.exec(text); if (!m) return null;
+  try {
+    let u = unb64(m[2]); if (m[1] === '1') u = await squeeze(u, DecompressionStream);
+    const n = u[0] << 8 | u[1], d = JSON.parse(new TextDecoder().decode(u.slice(2, 2 + n))), ph = d.m === 'face' || d.m === 'cut' ? PBYTES : 0;
+    return cleanFolk({...d, p: ph ? b64(u.slice(2 + n, 2 + n + ph)) : '', t: unpackTree(u.slice(2 + n + ph), d.wl)});
+  } catch (e) { return null; }
+}
+let shareAfter = false;
+async function shareLink() {
+  const f = mine(); if (!f) { shareAfter = true; $('share').hidden = true; openMaker(); toast('먼저 내 캐릭터를 만들어 주세요'); return; }
+  const url = await makeLink(), text = `${f.n}님의 겨울 골목에 놀러 오세요!${f.w[0] ? `\n“${f.w[0]}”` : ''}`;
+  if (!window.claude && navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({title: '에피소드 겨울 골목', text, url}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  if (!await copyText(text + '\n' + url, '링크를 복사했어요. 단톡방에 붙여 넣어 주세요')) showCode(text + '\n' + url);
+}
+function welcome(f) {
+  const i = Z.list.findIndex(x => x.id === f.id), me = f.id === Z.me;
+  if (!me) { if (i >= 0) Z.list[i] = f; else if (Z.list.length < PMAX) Z.list.push(f); else { toast(`광장이 꽉 찼어요. ${PMAX}명까지 있을 수 있어요`); return false; } saveZ(); }
+  setGuest(me ? null : f); toast(me ? '내가 보낸 링크예요' : `${f.n}님이 광장에 놀러 왔어요!`); return true;
+}
+/* 광장의 큰 트리는 방금 온 친구나 누른 친구의 트리로 바뀌어요 */
+let guest = null;
+function setGuest(f) { const g = f && f.id !== Z.me && f.t?.length ? f : null; if (g === guest) return; guest = g; fillTrees(); if (g) needFont(g.t.map(i => i.w || '').join('') + '소원', fillTrees); }
+async function arrive() {
+  if (!/#v=/.test(location.hash)) return; const f = await readLink(location.hash); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (!f) { toast('링크가 잘렸거나 잘못됐어요. 다시 보내 달라고 해 주세요'); return; }
+  if (trip) { trip = null; stage.classList.remove('moving'); setBlock(1); } if (cur !== 'plaza') show('plaza'); if (welcome(f)) { views.plaza.build(); views.plaza.greet(f.id); refresh(); }
+}
+addEventListener('hashchange', arrive);
 
 /* ---------- 화면 전환과 조작 ---------- */
 let cur = 'alley', floatPos = [];
@@ -946,6 +1016,7 @@ stage.addEventListener('click', e => {
   if (a === 'sound') { S.sound = !S.sound; save(); refresh(); beep(700); toast(S.sound ? '효과음을 켰어요' : '효과음을 껐어요'); return; }
   if (a === 'bgm') { S.carol = !S.carol; S.carol ? musicOn() : musicOff(); save(); refresh(); toast(S.carol ? '캐롤을 켰어요' : '캐롤을 껐어요'); return; }
   if (a === 'share') return openShare();
+  if (a === 'shareLink') return shareLink();
   if (a === 'shareClose') { $('share').hidden = true; return; }
   if (a === 'shareSave') return saveCard();
   if (a === 'askCancel') { $('ask').hidden = true; askCb = null; return; }
@@ -1036,6 +1107,7 @@ const ro = new ResizeObserver(resize); ro.observe(stage);
 function needFont(txt, then) { document.fonts?.load('900 40px "Noto Sans KR"', txt).then(then).catch(() => {}); }
 needFont('케이크붕어빵트리서초강남' + NAME, () => signs.forEach(f => f()));
 needFont((S.topper || '2026 수고했어요') + '소원' + S.tree.map(i => i.w || '').join(''), () => { views.cake.setTopper(); fillTrees(); });
+arrive();
 let prev = performance.now(), lastHint = '';
 function loop(now) {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now; if (trip) travel(dt); V().update?.(dt);
